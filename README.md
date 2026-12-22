@@ -10,15 +10,13 @@ say. Lossless and Found only reads your music: it never changes, moves or delete
 
 ## Why it exists
 
-I built Lossless and Found as a drop-in replacement for Subsonic, which has been abandoned. I tried its forks too, but
-many of those have since been abandoned as well. I also wanted to move away from Java, to something simpler and
-easier to secure.
+I used Subsonic for years, but it has been abandoned. I tried its forks too, but many of those have since
+been abandoned as well. I also wanted to move away from Java, to something simpler and easier to secure. So I
+built Lossless and Found, with just the parts I use.
 
-Your Subsonic apps keep working: point them at Lossless and Found and log in with an app password. Playlists can be
-brought across, but accounts, stars and play history start fresh.
-
-It doesn't do everything Subsonic did, only the parts I use. There are no podcasts, internet radio or video,
-for example.
+It works with the phone and computer apps made for Subsonic: point them at your server and log in with an app
+password. It isn't a copy of Subsonic, though. Playlists can be brought across, but accounts, stars and play
+history start fresh, and there are no podcasts, internet radio or video.
 
 ## What it does
 
@@ -58,10 +56,10 @@ Found a security problem? See [SECURITY.md](SECURITY.md).
 git clone https://github.com/nlenevez/lossless-and-found.git && cd lossless-and-found
 cp .env.example .env      # then edit it: your music folder and a database password
 docker compose up -d --build
-docker compose exec app php bin/user-add.php yourname --admin
+docker compose exec app php bin/setup-code.php
 ```
 
-Then open <http://localhost:8080>. More in [Docker](../../wiki/Docker).
+The last command prints a link to the setup page, where you make your account. More in [Docker](../../wiki/Docker).
 
 **Without Docker,** on Linux or FreeBSD: PHP 8.2 to 8.6, MySQL 8.4 (not MariaDB), nginx and ffmpeg.
 Follow [Installing](../../wiki/Installing); it takes about half an hour.

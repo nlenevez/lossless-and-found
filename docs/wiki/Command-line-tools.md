@@ -11,6 +11,7 @@ sudo -u www-data php bin/scan.php
 |---|---|
 | [`scan.php`](#scan) | Look for new and changed music |
 | [`migrate.php`](#apply-changes-to-libraries-and-the-database) | Apply changes to libraries and the database |
+| `setup-code.php` | Show the link and code for the setup page of a new server |
 | [`user-add.php`](#add-a-user) | Add a user |
 | [`user-password.php`](#reset-a-password-or-two-factor) | Reset a password or two-factor |
 | [`purge.php`](#clear-out-missing-songs) | Clear out songs that have been gone for a long time |

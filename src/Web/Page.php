@@ -68,6 +68,8 @@ final class Page
         // Admins see a scan problem where they will notice it, not only on the audit page.
         if (($s['role'] ?? '') === 'admin' && $nav === 'home' && AuditPage::scanProblem() !== null) {
             $main = '<p class="notice" role="alert"><a href="/settings/audit/problems">Scanning has a problem</a>, so new music may be missing.</p>' . $main;
+        } elseif ($nav === 'home' && ($first = SetupPage::firstScan()) !== null) {
+            $main = '<p class="notice calm" role="status">' . \Laf\Http\e($first) . ' <a href="/">Refresh</a></p>' . $main;
         }
         $fullTitle = $title === '' ? 'Lossless and Found' : "$title · Lossless and Found";
         if (($_SERVER['HTTP_X_PARTIAL'] ?? '') === '1') {

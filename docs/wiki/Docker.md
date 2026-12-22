@@ -22,16 +22,18 @@ Edit `.env`:
 | `LAF_LISTEN` | `127.0.0.1:8080` for this computer only, or `8080` for your whole network |
 | `LAF_TIMEZONE` | Yours, such as `Australia/Sydney` |
 
-Start it and make yourself an admin account:
+Start it and ask for the setup link:
 
 ```sh
 docker compose up -d --build
-docker compose exec app php bin/user-add.php yourname --admin
+docker compose exec app php bin/setup-code.php
 ```
 
-The second command asks for a password and shows a code to scan with an authenticator app, because admins must use [two-factor login](Two-factor-login).
+Open the link it prints. The setup page checks your server, then you choose a username and password and set up [two-factor login](Two-factor-login), which admins must use. The code in the link stops anyone else from claiming your server first.
 
-Open the address in `LAF_URL`. The first scan starts by itself; a big library takes a while. Add other people in **Settings > Users**.
+![The setup page: checks of the server, then a form for your account](images/setup.png)
+
+The first scan starts by itself; a big library takes a while, and the home page shows how far it has got. Add other people in **Settings > Users**.
 
 Your music files must be readable by everyone (`chmod -R a+rX`), or at least by user 82, which the app runs as.
 

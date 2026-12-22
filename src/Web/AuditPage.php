@@ -16,7 +16,7 @@ final class AuditPage
     /** url slug => [label, events] */
     public const TABS = [
         'problems' => ['Problems', ['scan_alert', 'lockout', 'cap_hit', 'scrape_throttled', 'recovery_code_used', 'totp_reset', 'player_error']],
-        'logins' => ['Logins', ['login', 'logout', 'login_failed', 'login_locked', 'login_refused_no_2fa', 'lockout', 'recovery_code_used', 'session_revoked', 'sonos_session', 'app_password_new_ip']],
+        'logins' => ['Logins', ['login', 'logout', 'login_failed', 'setup_failed', 'login_locked', 'login_refused_no_2fa', 'lockout', 'recovery_code_used', 'session_revoked', 'sonos_session', 'app_password_new_ip']],
         'accounts' => ['Accounts', ['user_created', 'user_created_by_admin', 'user_renamed', 'password_changed', 'password_reset_by_admin', 'totp_enabled', 'totp_reset',
             'recovery_codes_created', 'app_password_created', 'app_password_revoked', 'admin_libraries', 'admin_must_change_on', 'admin_must_change_off', 'admin_disabled_on',
             'admin_disabled_off', 'admin_can_download_on', 'admin_can_download_off', 'admin_can_share_on', 'admin_can_share_off']],
@@ -137,6 +137,7 @@ final class AuditPage
             'sonos_session' => 'Signed in from the Sonos app',
             'app_password_new_ip' => 'App password ' . $name('app', $d['app_password'] ?? 0) . ' used from a new address by ' . ($d['client'] ?? 'an app'),
             'app_password_revoked' => 'Revoked app password ' . $name('app', $d['id'] ?? 0),
+            'setup_failed' => 'Wrong code on the setup page',
             'user_created' => 'Account ' . ($d['username'] ?? '') . ' created (' . ($d['role'] ?? 'user') . ')',
             'user_created_by_admin' => 'Created the account of ' . $user() . ' (' . ($d['role'] ?? 'user') . ')',
             'user_renamed' => 'Account ' . ($d['from'] ?? '?') . ' renamed to ' . ($d['to'] ?? '?'),

@@ -14,7 +14,7 @@ use Laf\Http\View;
 final class App
 {
     /** Paths reachable without a session. */
-    private const PUBLIC = ['/login', '/login/2fa', '/healthz'];
+    private const PUBLIC = ['/login', '/login/2fa', '/setup', '/healthz'];
 
     public static function handle(): Response
     {
@@ -55,6 +55,9 @@ final class App
             if (!in_array($path, self::PUBLIC, true) && !str_starts_with($path, '/assets/')) {
                 $s = Session::current();
                 if (!$s) {
+                    if (\Laf\Web\SetupPage::needed()) {
+                        return Response::redirect('/setup');
+                    }
                     return Response::redirect('/login' . ($path !== '/' && $method === 'GET' ? '#' . rawurlencode($path) : ''));
                 }
                 if ($method === 'POST' && !Session::checkCsrf($_POST['csrf'] ?? $_SERVER['HTTP_X_CSRF_TOKEN'] ?? null)) {
@@ -117,8 +120,12 @@ final class App
             return Response::json(['ok' => $ok], $ok ? 200 : 503);
         });
 
+        // --- First-time setup, while there are no accounts ---------------------
+        $r->get('/setup', static fn (): Response => \Laf\Web\SetupPage::show());
+        $r->post('/setup', static fn (): Response => \Laf\Web\SetupPage::submit());
+
         // --- Login: password, then TOTP when enabled -------------------------
-        $r->get('/login', static fn (): Response => Session::current() ? Response::redirect('/') : View::render('login', ['error' => null, 'username' => '']));
+        $r->get('/login', static fn (): Response => Session::current() ? Response::redirect('/') : (\Laf\Web\SetupPage::needed() ? Response::redirect('/setup') : View::render('login', ['error' => null, 'username' => ''])));
 
         $r->post('/login', static function (): Response {
             $u = trim((string) ($_POST['username'] ?? ''));

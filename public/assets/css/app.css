@@ -90,6 +90,7 @@ form.inline label { display: flex; flex-direction: column; gap: .2rem; color: va
 /* Library health */
 .content.wide { max-width: none; }
 .notice { margin: 0 0 1rem; padding: .7rem 1rem; border-left: 4px solid var(--error); border-radius: 4px; background: var(--raised-2); color: var(--strong); overflow-wrap: anywhere; }
+.notice.calm { border-left-color: var(--accent); }
 .settings .notice { margin: 1rem 0; } .notice a { color: inherit; }
 .audit td { vertical-align: top; } .audit .when { white-space: nowrap; } .audit .when, .audit .ip { color: var(--muted); font-variant-numeric: tabular-nums; }
 .audit .when, .audit .who { width: 1%; } .audit .ip { width: 10rem; } .audit .what, .audit .ip { overflow-wrap: anywhere; } .audit .bad .what { color: var(--error); }
@@ -134,3 +135,11 @@ button[disabled] { opacity: .45; cursor: not-allowed; }
 table.shares td { vertical-align: middle; }
 table.shares tr.dead td { color: var(--muted); }
 input.sharelink { width: 100%; min-width: 16rem; font-size: .8rem; }
+
+/* First-time setup */
+.setup { width: min(30rem, 92vw); margin: 1.5rem 0; } .setup h1 { font-size: 1.3rem; } .setup h2 { margin-top: 1.5rem; }
+.setup .hint code { overflow-wrap: anywhere; }
+.checks { list-style: none; padding: 0; margin: 0; } .checks li { padding: .55rem 0; border-bottom: 1px solid var(--line-2); overflow-wrap: anywhere; }
+.checks li > span:last-child { color: var(--muted); font-size: .9rem; } .checks .state { float: right; font-size: .85rem; color: var(--muted); }
+.checks .bad .state { color: var(--error); font-weight: 600; } .checks .bad > span:last-child { color: var(--strong); }
+.auth-box button.plain { background: var(--raised-2); color: var(--strong); }

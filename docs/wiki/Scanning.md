@@ -4,7 +4,7 @@ A scan looks through your libraries and updates Lossless and Found's index. New 
 
 ## When scans run
 
-If you followed [Installing](Installing#7-add-yourself-and-scan), they run by themselves:
+If you followed [Installing](Installing#7-scan-and-add-yourself), they run by themselves:
 
 - **Every hour**, looking for new and changed files.
 - **Every Sunday morning**, checking every folder and file, to catch changes the hourly scan can't see.

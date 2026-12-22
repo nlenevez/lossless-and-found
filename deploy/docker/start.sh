@@ -39,6 +39,7 @@ nginx -g 'daemon off;' & web=$!
 scans & scans=$!
 trap 'trap "" TERM INT; kill -QUIT $fpm $web 2>/dev/null; kill $scans 2>/dev/null; exit 0' TERM INT
 say "ready at $(php -r 'require "vendor/autoload.php"; echo Laf\Config::get("base_url");')"
+php bin/setup-code.php --quiet
 alive() { case $(cut -d' ' -f3 "/proc/$1/stat" 2>/dev/null) in ''|Z) return 1 ;; esac; }
 while alive $fpm && alive $web; do sleep 2 & wait $! || true; done
 say "php-fpm or nginx stopped"

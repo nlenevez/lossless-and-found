@@ -10,6 +10,15 @@ Every change gets a new version: the number in `VERSION`, an entry here and a gi
 - `sh dev/check-version.sh` (part of `dev/test-php.sh`) fails if something changed without a new
   version.
 
+## 0.11.0 (2026-12-22)
+
+- **Setup page:** a new server now opens on a page that checks the music folders, ffmpeg, cover art,
+  storage and address, then makes your admin account. It needs a code that only someone with access
+  to the server can read: `php bin/setup-code.php`, or the container's log.
+- The home page shows how far the first scan has got.
+- If you use our example `nginx.conf`, add `setup` to the list of login addresses in yours to limit
+  guesses there too. Servers that already have an account don't need it.
+
 ## 0.10.0 (2026-12-22)
 
 - **TrackStack is now called Lossless and Found**, L&F for short. A music company already uses the

@@ -41,6 +41,17 @@ check() {
     docker exec "$n-php" chown www-data /app/var
     docker exec -u www-data "$n-php" sh -c 'php /app/bin/keygen.php > /app/var/dev-secret.key'
     php /app/bin/migrate.php; php /app/bin/scan.php --quiet
+    # The setup page: closed without the code, makes one admin, then closes for good.
+    web="http://$(docker port "$n-web" 80 | head -1)"; code=$(php /app/bin/setup-code.php | sed -n 's/^Setup code: //p')
+    st() { want=$1; shift; got=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' "$@"); [ "$got" = "$want" ] || { echo "setup page: got '$got', not '$want'"; exit 1; }; }
+    st "302 $web/setup" "$web/"
+    st "302 $web/setup" "$web/login"
+    st '401 ' -d 'code=AAAA-AAAA-AAAA&username=thief&password=long-enough-pw&again=long-enough-pw' "$web/setup"
+    st '422 ' -d "code=$code&username=boss&password=short&again=short" "$web/setup"
+    st "302 $web/settings/security" -d "code=$code&username=boss&password=long-enough-pw&again=long-enough-pw" "$web/setup"
+    st "302 $web/login" -d "code=$code&username=second&password=long-enough-pw&again=long-enough-pw" "$web/setup"
+    st "302 $web/login" "$web/"
+    echo "ok   setup page"
     php > "$t/pw" <<'PHP'
 <?php
 require '/app/vendor/autoload.php';

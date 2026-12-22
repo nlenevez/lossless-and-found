@@ -155,23 +155,9 @@ curl http://localhost/healthz
 
 The last line should print `{"ok":true}`.
 
-## 7. Add yourself and scan
+## 7. Scan and add yourself
 
-Create the first user, an admin. It asks for a password of at least 12 characters, then shows a QR code for your authenticator app, because [admins need two-factor](Two-factor-login).
-
-```sh
-sudo -u www-data php bin/user-add.php robin --admin
-```
-
-Write down the recovery codes it prints. If the QR code is awkward to scan in your terminal, press Ctrl+C after the user is created and log in through the browser instead: Lossless and Found asks you to set up two-factor there.
-
-Now read the music in. The first scan reads every file; as a guide, count on a few minutes for every thousand songs.
-
-```sh
-sudo -u www-data php bin/scan.php
-```
-
-Then set up regular scans, so new music appears by itself:
+Set up regular scans, so new music appears by itself:
 
 ```sh
 sudo tee /etc/cron.d/laf <<'EOF'
@@ -183,7 +169,17 @@ EOF
 
 That is every hour, a more thorough one every Sunday, and one within a minute of an app or an admin asking for it.
 
-Open `http://music.example.com` and log in.
+Now ask for the setup link and open it:
+
+```sh
+sudo -u www-data php bin/setup-code.php
+```
+
+The setup page checks your server, then you choose a username and password and set up [two-factor login](Two-factor-login), which admins must use. The code in the link stops anyone else from claiming your server first.
+
+![The setup page: checks of the server, then a form for your account](images/setup.png)
+
+The first scan starts within a minute and reads every file; as a guide, count on a few minutes for every thousand songs. The home page shows how far it has got.
 
 ## 8. Turn on HTTPS
 
