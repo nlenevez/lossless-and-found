@@ -1,0 +1,104 @@
+# Builds the Docker image for each release, tests it and publishes it, with the source of everything in
+# it as a second image. The latest release is built again every week, for its security updates.
+# Tags: 0.14.0-20261229 is one build and never changes; 0.14.0, 0.14 and latest move to the newest.
+name: Docker image
+
+on:
+  push:
+    tags: ['v*']
+  schedule:
+    - cron: '23 17 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: image
+
+env:
+  IMAGE: ghcr.io/${{ github.repository }}
+
+jobs:
+  release:
+    name: Pick the release
+    runs-on: ubuntu-24.04
+    outputs:
+      version: ${{ steps.pick.outputs.version }}
+      build: ${{ steps.pick.outputs.build }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: pick
+        run: |
+          v=$(git tag --list 'v[0-9]*' --sort=-v:refname | grep -xE 'v[0-9]+\.[0-9]+\.[0-9]+' | head -1); v=${v#v}
+          [ "$(git show "v$v:VERSION")" = "$v" ]
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+          echo "build=$v-$(date -u +%Y%m%d).${{ github.run_number }}" >> "$GITHUB_OUTPUT"
+
+  build:
+    name: Build for ${{ matrix.arch }}
+    needs: release
+    strategy:
+      matrix:
+        include:
+          - { arch: amd64, runner: ubuntu-24.04 }
+          - { arch: arm64, runner: ubuntu-24.04-arm }
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      packages: write
+    env:
+      BUILD: ${{ needs.release.outputs.build }}
+      VERSION: ${{ needs.release.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: v${{ needs.release.outputs.version }}
+          persist-credentials: false
+      - run: sh dev/prepare-tests.sh
+      - name: Build
+        run: |
+          set -- --pull --build-arg "SOURCES=$IMAGE:$BUILD-sources" \
+            --label "org.opencontainers.image.source=https://github.com/$GITHUB_REPOSITORY" \
+            --label "org.opencontainers.image.version=$VERSION" \
+            --label "org.opencontainers.image.revision=$(git rev-parse HEAD)" \
+            --label "org.opencontainers.image.created=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          docker build "$@" --target release -t "$IMAGE:$BUILD-${{ matrix.arch }}" \
+            --label "org.opencontainers.image.title=Lossless and Found" \
+            --label "org.opencontainers.image.description=Self-hosted music streaming server that works with Subsonic apps" .
+          docker build "$@" --target sources -t "$IMAGE:$BUILD-sources-${{ matrix.arch }}" \
+            --label "org.opencontainers.image.title=Source code for the Lossless and Found image" \
+            --label "org.opencontainers.image.description=The source of every program in $IMAGE:$BUILD" .
+      - name: Test
+        run: sh dev/test-image.sh "$IMAGE:$BUILD-${{ matrix.arch }}" release
+      - name: Push, the source first
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker push -q "$IMAGE:$BUILD-sources-${{ matrix.arch }}"
+          docker push -q "$IMAGE:$BUILD-${{ matrix.arch }}"
+          docker logout ghcr.io
+
+  publish:
+    name: Publish
+    needs: [release, build]
+    runs-on: ubuntu-24.04
+    permissions:
+      packages: write
+    env:
+      BUILD: ${{ needs.release.outputs.build }}
+      VERSION: ${{ needs.release.outputs.version }}
+    steps:
+      - env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          s=$IMAGE:$BUILD-sources; i=$IMAGE:$BUILD
+          docker buildx imagetools create -t "$s" -t "$IMAGE:$VERSION-sources" "$s-amd64" "$s-arm64"
+          docker buildx imagetools create -t "$i" -t "$IMAGE:$VERSION" -t "$IMAGE:${VERSION%.*}" -t "$IMAGE:latest" "$i-amd64" "$i-arm64"
+          docker logout ghcr.io

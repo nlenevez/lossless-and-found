@@ -1,15 +1,15 @@
 # Docker
 
-This runs Lossless and Found in two containers: one with the app, nginx, PHP and ffmpeg, and one with MySQL. The image is built on your own computer the first time, which takes a few minutes.
+This runs Lossless and Found in two containers: one with the app, nginx, PHP and ffmpeg, and one with MySQL. The app's image is ready to download, for ordinary computers (amd64) and for 64-bit ARM, such as a Raspberry Pi 4 or 5.
 
-You need [Docker](https://docs.docker.com/engine/install/) with Compose, git, and music [arranged as Artist/Album/songs](Music-libraries#how-to-arrange-the-main-library).
+You need [Docker](https://docs.docker.com/engine/install/) with Compose, and music [arranged as Artist/Album/songs](Music-libraries#how-to-arrange-the-main-library).
 
 ## Install
 
 ```sh
-git clone https://github.com/nlenevez/lossless-and-found.git
-cd lossless-and-found
-cp .env.example .env
+mkdir lossless-and-found && cd lossless-and-found
+curl -fLO https://raw.githubusercontent.com/nlenevez/lossless-and-found/main/compose.yaml
+curl -fL -o .env https://raw.githubusercontent.com/nlenevez/lossless-and-found/main/.env.example
 ```
 
 Edit `.env`:
@@ -21,11 +21,12 @@ Edit `.env`:
 | `LAF_URL` | The address you will type into the browser |
 | `LAF_LISTEN` | `127.0.0.1:8080` for this computer only, or `8080` for your whole network |
 | `LAF_TIMEZONE` | Yours, such as `Australia/Sydney` |
+| `LAF_VERSION` | `latest`, or `0.14` or `0.14.0` to stay on one version |
 
 Start it and ask for the setup link:
 
 ```sh
-docker compose up -d --build
+docker compose up -d
 docker compose exec app php bin/setup-code.php
 ```
 
@@ -71,11 +72,23 @@ Run `docker compose up -d`, then choose who may use it in **Settings > Users**. 
 [Back up](#back-up-and-restore) first.
 
 ```sh
-git pull
-docker compose up -d --build
+docker compose pull
+docker compose up -d
 ```
 
-Database changes are made as it starts.
+Database changes are made as it starts. Do this now and then even without a new version: the image is built again every week with the latest security fixes to PHP, nginx and the rest. The [changelog](https://github.com/nlenevez/lossless-and-found/blob/main/CHANGELOG.md) says if a new version needs anything else.
+
+**Installed before 0.14.0?** The image was built on your computer then. Run `git pull` once, then the two commands above. Your settings, database and music stay as they are.
+
+## Build it yourself
+
+This takes a few minutes, and needs git. Clone the repository instead of downloading the two files, and add this to `.env`:
+
+```sh
+COMPOSE_FILE=compose.yaml:compose.build.yaml
+```
+
+Then `docker compose up -d --build` builds and starts it. To update, run `git pull` and `docker compose build --pull --no-cache` first.
 
 ## Back up and restore
 
@@ -86,10 +99,10 @@ docker compose exec -T db sh -c 'mysqldump --no-tablespaces --single-transaction
 docker compose cp app:/data/secret.key secret.key
 ```
 
-To restore on a new computer, clone, copy your `.env` back, and then:
+To restore on a new computer, [install](#install) again with your old `.env`, and then:
 
 ```sh
-docker compose up -d --build --wait
+docker compose up -d --wait
 docker compose stop app
 gunzip -c laf.sql.gz | docker compose exec -T db sh -c 'mysql -ulaf -p"$MYSQL_PASSWORD" laf'
 docker compose cp secret.key app:/data/secret.key
@@ -127,4 +140,18 @@ The commands in [Command-line tools](Command-line-tools) work with `docker compo
 
 ## What is in the image
 
-`docker compose exec app cat /licences.txt` lists every program in it, with its licence and where to get its source. FFmpeg and some others are under the GPL.
+It holds other people's programs too, each under its own licence, and some of them under the GPL or LGPL:
+
+- `docker compose exec app cat /licences.txt` lists every program, with its version, licence and home page.
+- The licence texts are in `/licences` in the image.
+- The complete source of all of it is in a second image, published next to it. For version 0.14.0, this unpacks it into `sources`:
+
+  ```sh
+  docker create --name laf-sources ghcr.io/nlenevez/lossless-and-found:0.14.0-sources none
+  docker cp laf-sources:/ sources
+  docker rm laf-sources
+  ```
+
+  Every weekly build has its own. The top of `/licences.txt` names the one that matches your image.
+
+FFmpeg and ImageMagick are built with only the parts Lossless and Found uses, so there are no video encoders in it.

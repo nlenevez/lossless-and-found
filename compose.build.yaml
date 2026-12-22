@@ -1,0 +1,7 @@
+# To build the image yourself instead of downloading it, put this in .env:
+#   COMPOSE_FILE=compose.yaml:compose.build.yaml
+services:
+  app:
+    build: { context: ., target: runtime }
+    image: lossless-and-found
+    pull_policy: build

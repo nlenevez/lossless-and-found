@@ -10,6 +10,18 @@ Every change gets a new version: the number in `VERSION`, an entry here and a gi
 - `sh dev/check-version.sh` (part of `dev/test-php.sh`) fails if something changed without a new
   version.
 
+## 0.14.0 (2026-12-22)
+
+- A ready-made Docker image, for amd64 and 64-bit ARM: `ghcr.io/nlenevez/lossless-and-found`. It is built again
+  every week for security updates. You can still build it yourself.
+- The image is less than half the size. It uses Alpine Linux's own PHP, and FFmpeg and ImageMagick with only the parts
+  needed here, so FFmpeg is now under the LGPL and there are no video encoders.
+- The licence texts of everything in the published image are in it, and its complete source is published next to it.
+- `LAF_TIMEZONE` now also sets when the weekly full scan runs in Docker. It ran in UTC.
+- Tests, and the OpenSSF Scorecard, run on GitHub.
+- **Docker, when updating from an older version:** run `git pull`, then `docker compose pull` and `docker compose up -d`.
+  Leave out `--build`, unless you add the line for building it yourself to `.env`: see Docker in the wiki.
+
 ## 0.13.1 (2026-12-22)
 
 Fixes from a review of everything since 0.10.0:

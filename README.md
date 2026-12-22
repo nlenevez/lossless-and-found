@@ -53,9 +53,11 @@ Found a security problem? See [SECURITY.md](SECURITY.md).
 **With Docker:**
 
 ```sh
-git clone https://github.com/nlenevez/lossless-and-found.git && cd lossless-and-found
-cp .env.example .env      # then edit it: your music folder and a database password
-docker compose up -d --build
+mkdir lossless-and-found && cd lossless-and-found
+curl -fLO https://raw.githubusercontent.com/nlenevez/lossless-and-found/main/compose.yaml
+curl -fL -o .env https://raw.githubusercontent.com/nlenevez/lossless-and-found/main/.env.example
+nano .env                 # your music folder and a database password
+docker compose up -d
 docker compose exec app php bin/setup-code.php
 ```
 

@@ -12,7 +12,7 @@ This repository includes work by others, under their own licences:
 - Instrument Sans, Hanken Grotesk and Bricolage Grotesque, SIL Open Font License 1.1:
   public/assets/fonts/*-LICENSE.txt
 
-Installed by Composer, not included here:
+Installed by Composer; not in the repository, but in the Docker image:
 
 - getID3 by James Heinrich, used under the Mozilla Public License 2.0
 

@@ -3,8 +3,7 @@ name: lossless-and-found
 
 services:
   app:
-    build: .
-    image: lossless-and-found
+    image: ghcr.io/nlenevez/lossless-and-found:${LAF_VERSION:-latest}
     restart: unless-stopped
     init: true
     depends_on:

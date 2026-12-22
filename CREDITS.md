@@ -17,11 +17,13 @@ These files are in this repository, unchanged apart from file names, under their
 
 ## In the Docker image
 
-It is built on your computer from the official [PHP](https://hub.docker.com/_/php) image, with
-[Alpine Linux](https://www.alpinelinux.org/) packages for nginx, FFmpeg, ImageMagick, ICU and su-exec,
-and [Imagick](https://github.com/Imagick/imagick) and [APCu](https://github.com/krakjoe/apcu) (both PHP
-License 3.01). Every package keeps its own licence; FFmpeg's build there is GPL. The image lists them all,
-with where to get their source, in `/licences.txt`.
+The image is made from [Alpine Linux](https://www.alpinelinux.org/) packages: [PHP](https://www.php.net/) with
+[APCu](https://github.com/krakjoe/apcu), nginx, ICU, [LAME](https://lame.sourceforge.io/), [Opus](https://opus-codec.org/),
+su-exec, BusyBox and the libraries they need. [FFmpeg](https://ffmpeg.org/) (LGPL 2.1 or later),
+[ImageMagick](https://imagemagick.org/) and [Imagick](https://github.com/Imagick/imagick) are built from Alpine's sources
+with only the parts used here. Every program keeps its own licence. `/licences.txt` in the image lists them all.
+The image we publish also has their licence texts, in `/licences`, and the complete source of all of it is published
+next to it: see [Docker](../../wiki/Docker#what-is-in-the-image).
 
 ## Installed by Composer
 
@@ -49,7 +51,8 @@ You install these yourself. They are separate programs, not part of Lossless and
 
 Not needed to run Lossless and Found: [Docker](https://www.docker.com/) with the official PHP, MySQL, nginx and Composer
 images, the [DejaVu fonts](https://dejavu-fonts.github.io/), and [Playwright](https://playwright.dev/)
-(Apache 2.0) for browser tests.
+(Apache 2.0) for browser tests. On GitHub, the [OpenSSF Scorecard](https://github.com/ossf/scorecard-action) action
+(Apache 2.0) and GitHub's own checkout, upload-artifact and CodeQL actions (MIT).
 
 ## Works with
 
