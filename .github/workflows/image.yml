@@ -6,6 +6,8 @@ name: Docker image
 on:
   push:
     tags: ['v*']
+    branches: [main]   # when this file itself changes; tags ignore paths
+    paths: ['.github/workflows/image.yml']
   schedule:
     - cron: '23 17 * * 1'
   workflow_dispatch:
@@ -42,6 +44,7 @@ jobs:
     name: Build for ${{ matrix.arch }}
     needs: release
     strategy:
+      fail-fast: false
       matrix:
         include:
           - { arch: amd64, runner: ubuntu-24.04 }
@@ -80,8 +83,10 @@ jobs:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
-          docker push -q "$IMAGE:$BUILD-sources-${{ matrix.arch }}"
-          docker push -q "$IMAGE:$BUILD-${{ matrix.arch }}"
+          # The registry sometimes answers "unknown blob". What did get there isn't sent again.
+          push() { for wait in 15 30 60 0; do docker push -q "$1" && return; sleep $wait; done; return 1; }
+          push "$IMAGE:$BUILD-sources-${{ matrix.arch }}"
+          push "$IMAGE:$BUILD-${{ matrix.arch }}"
           docker logout ghcr.io
 
   publish:
