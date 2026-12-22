@@ -26,7 +26,7 @@ Edit `.env`:
 Start it and ask for the setup link:
 
 ```sh
-docker compose up -d
+docker compose up -d --wait
 docker compose exec app php bin/setup-code.php
 ```
 

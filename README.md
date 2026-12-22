@@ -57,7 +57,7 @@ mkdir lossless-and-found && cd lossless-and-found
 curl -fLO https://raw.githubusercontent.com/nlenevez/lossless-and-found/main/compose.yaml
 curl -fL -o .env https://raw.githubusercontent.com/nlenevez/lossless-and-found/main/.env.example
 nano .env                 # your music folder and a database password
-docker compose up -d
+docker compose up -d --wait
 docker compose exec app php bin/setup-code.php
 ```
 
