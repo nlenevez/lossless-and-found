@@ -1,0 +1,29 @@
+{
+    "name": "lossless-and-found/lossless-and-found",
+    "description": "Self-hosted music streaming server that works with Subsonic apps.",
+    "type": "project",
+    "license": "Apache-2.0",
+    "require": {
+        "php": ">=8.2",
+        "ext-ctype": "*",
+        "ext-dom": "*",
+        "ext-intl": "*",
+        "ext-libxml": "*",
+        "ext-pcntl": "*",
+        "ext-pdo": "*",
+        "ext-posix": "*",
+        "ext-pdo_mysql": "*",
+        "ext-sodium": "*",
+        "ext-mbstring": "*",
+        "ext-imagick": "*",
+        "james-heinrich/getid3": "^1.9.29"
+    },
+    "autoload": {
+        "psr-4": { "Laf\\": "src/" }
+    },
+    "config": {
+        "platform": { "php": "8.2.0" },
+        "sort-packages": true,
+        "optimize-autoloader": true
+    }
+}

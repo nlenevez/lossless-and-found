@@ -1,0 +1,31 @@
+{
+    "subsonic-response": {
+        "status": "ok",
+        "version": "1.16.1",
+        "song": {
+            "id": "103",
+            "parent": "104",
+            "isDir": false,
+            "title": "Song 1",
+            "album": "Album 1",
+            "artist": "Artist 1",
+            "track": 1,
+            "year": 2001,
+            "genre": "Rock",
+            "coverArt": "104",
+            "size": 24000000,
+            "contentType": "audio/flac",
+            "suffix": "flac",
+            "transcodedContentType": "audio/mpeg",
+            "transcodedSuffix": "mp3",
+            "duration": 240,
+            "bitRate": 800,
+            "path": "Artist 1/Album 1 (2001) [FLAC]/Song 1.flac",
+            "playCount": 1,
+            "created": "2026-01-01T00:00:00.000Z",
+            "albumId": "101",
+            "artistId": "102",
+            "type": "music"
+        }
+    }
+}

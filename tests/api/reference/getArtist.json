@@ -1,0 +1,41 @@
+{
+    "subsonic-response": {
+        "status": "ok",
+        "version": "1.16.1",
+        "artist": {
+            "id": "102",
+            "name": "Artist 1",
+            "coverArt": "ar-102",
+            "artistImageUrl": "https://example.invalid/artist.jpg",
+            "albumCount": 2,
+            "album": [
+                {
+                    "id": "101",
+                    "name": "Album 1",
+                    "artist": "Artist 1",
+                    "artistId": "102",
+                    "coverArt": "al-101",
+                    "songCount": 10,
+                    "duration": 240,
+                    "playCount": 1,
+                    "created": "2026-01-01T00:00:00.000Z",
+                    "year": 2001,
+                    "genre": "Rock"
+                },
+                {
+                    "id": "110",
+                    "name": "Album 4",
+                    "artist": "Artist 1",
+                    "artistId": "102",
+                    "coverArt": "al-110",
+                    "songCount": 10,
+                    "duration": 240,
+                    "playCount": 1,
+                    "created": "2026-01-01T00:00:00.000Z",
+                    "year": 2001,
+                    "genre": "Rock"
+                }
+            ]
+        }
+    }
+}

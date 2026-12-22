@@ -1,0 +1,4 @@
+body { font: 14px/1.4 system-ui, sans-serif; margin: 16px; background: #222; color: #ddd; }
+button { margin: 0 6px 6px 0; }
+pre { white-space: pre-wrap; background: #111; padding: 8px; }
+.pass { color: #7d7; } .fail { color: #f77; }

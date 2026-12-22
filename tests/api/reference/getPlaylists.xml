@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<subsonic-response xmlns="http://subsonic.org/restapi" status="ok" version="1.16.1">
+   <playlists>
+      <playlist id="128" name="Playlist" comment="" owner="user1" public="true" songCount="10" duration="240" created="2026-01-01T00:00:00.000Z" changed="2026-01-01T00:00:00.000Z" coverArt="pl-128" />
+      <playlist id="129" name="Playlist" comment="" owner="user1" public="true" songCount="10" duration="240" created="2026-01-01T00:00:00.000Z" changed="2026-01-01T00:00:00.000Z" coverArt="pl-129" />
+   </playlists>
+</subsonic-response>

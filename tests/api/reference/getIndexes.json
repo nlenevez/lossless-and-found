@@ -1,0 +1,50 @@
+{
+    "subsonic-response": {
+        "status": "ok",
+        "version": "1.16.1",
+        "indexes": {
+            "lastModified": 1767225600000,
+            "ignoredArticles": "The El La Los Las Le Les",
+            "index": [
+                {
+                    "name": "A",
+                    "artist": [
+                        {
+                            "id": "116",
+                            "name": "Artist 9",
+                            "artistImageUrl": "https://example.invalid/artist.jpg"
+                        },
+                        {
+                            "id": "117",
+                            "name": "Artist 10",
+                            "artistImageUrl": "https://example.invalid/artist.jpg"
+                        },
+                        {
+                            "id": "118",
+                            "name": "Artist 11"
+                        }
+                    ]
+                },
+                {
+                    "name": "B",
+                    "artist": [
+                        {
+                            "id": "119",
+                            "name": "Artist 7",
+                            "artistImageUrl": "https://example.invalid/artist.jpg"
+                        },
+                        {
+                            "id": "120",
+                            "name": "Artist 12",
+                            "artistImageUrl": "https://example.invalid/artist.jpg"
+                        },
+                        {
+                            "id": "121",
+                            "name": "Artist 13"
+                        }
+                    ]
+                }
+            ]
+        }
+    }
+}

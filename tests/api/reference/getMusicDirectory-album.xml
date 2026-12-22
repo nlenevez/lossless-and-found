@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<subsonic-response xmlns="http://subsonic.org/restapi" status="ok" version="1.16.1">
+   <directory id="122" parent="123" name="Album 5 (2001) [FLAC]" playCount="1">
+      <child id="124" parent="122" isDir="false" title="Song 3" album="Album 5" artist="Artist 1" track="1" year="2001" genre="Rock" coverArt="122" size="24000000" contentType="audio/flac" suffix="flac" transcodedContentType="audio/mpeg" transcodedSuffix="mp3" duration="240" bitRate="800" path="Artist 1/Album 1 (2001) [FLAC]/Song 3.flac" playCount="1" discNumber="1" created="2026-01-01T00:00:00.000Z" albumId="125" artistId="102" type="music" />
+      <child id="126" parent="122" isDir="false" title="Song 4" album="Album 5" artist="Artist 1" track="2" year="2001" genre="Rock" coverArt="122" size="24000000" contentType="audio/flac" suffix="flac" transcodedContentType="audio/mpeg" transcodedSuffix="mp3" duration="240" bitRate="800" path="Artist 1/Album 1 (2001) [FLAC]/Song 4.flac" playCount="1" discNumber="1" created="2026-01-01T00:00:00.000Z" albumId="125" artistId="102" type="music" />
+   </directory>
+</subsonic-response>

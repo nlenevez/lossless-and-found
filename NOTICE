@@ -1,0 +1,19 @@
+Lossless and Found
+Copyright 2026 The Lossless and Found authors
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This repository includes work by others, under their own licences:
+
+- Signalsmith Stretch, Copyright (c) 2022 Geraint Luff / Signalsmith Audio Ltd., MIT:
+  public/assets/js/vendor/signalsmith-stretch-LICENSE.txt
+- Emscripten runtime (inside the Signalsmith Stretch file), MIT or NCSA:
+  public/assets/js/vendor/emscripten-LICENSE.txt
+- Instrument Sans, Hanken Grotesk and Bricolage Grotesque, SIL Open Font License 1.1:
+  public/assets/fonts/*-LICENSE.txt
+
+Installed by Composer, not included here:
+
+- getID3 by James Heinrich, used under the Mozilla Public License 2.0
+
+CREDITS.md lists these and everything else Lossless and Found relies on.

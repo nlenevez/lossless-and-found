@@ -1,0 +1,97 @@
+{
+    "subsonic-response": {
+        "status": "ok",
+        "version": "1.16.1",
+        "searchResult3": {
+            "artist": [
+                {
+                    "id": "102",
+                    "name": "Artist 1",
+                    "coverArt": "ar-102",
+                    "artistImageUrl": "https://example.invalid/artist.jpg",
+                    "albumCount": 2
+                }
+            ],
+            "album": [
+                {
+                    "id": "110",
+                    "name": "Album 4",
+                    "artist": "Artist 1",
+                    "artistId": "102",
+                    "coverArt": "al-110",
+                    "songCount": 10,
+                    "duration": 240,
+                    "playCount": 1,
+                    "created": "2026-01-01T00:00:00.000Z",
+                    "year": 2001,
+                    "genre": "Rock"
+                },
+                {
+                    "id": "101",
+                    "name": "Album 1",
+                    "artist": "Artist 1",
+                    "artistId": "102",
+                    "coverArt": "al-101",
+                    "songCount": 10,
+                    "duration": 240,
+                    "playCount": 1,
+                    "created": "2026-01-01T00:00:00.000Z",
+                    "year": 2001,
+                    "genre": "Rock"
+                }
+            ],
+            "song": [
+                {
+                    "id": "130",
+                    "parent": "127",
+                    "isDir": false,
+                    "title": "Song 5",
+                    "album": "Album 4",
+                    "artist": "Artist 1",
+                    "track": 9,
+                    "year": 2001,
+                    "genre": "Rock",
+                    "coverArt": "127",
+                    "size": 24000000,
+                    "contentType": "audio/flac",
+                    "suffix": "flac",
+                    "transcodedContentType": "audio/mpeg",
+                    "transcodedSuffix": "mp3",
+                    "duration": 240,
+                    "bitRate": 800,
+                    "path": "Artist 1/Album 1 (2001) [FLAC]/Song 5.flac",
+                    "playCount": 1,
+                    "created": "2026-01-01T00:00:00.000Z",
+                    "albumId": "110",
+                    "artistId": "102",
+                    "type": "music"
+                },
+                {
+                    "id": "131",
+                    "parent": "127",
+                    "isDir": false,
+                    "title": "Song 6",
+                    "album": "Album 4",
+                    "artist": "Artist 1",
+                    "track": 5,
+                    "year": 2001,
+                    "genre": "Rock",
+                    "coverArt": "127",
+                    "size": 24000000,
+                    "contentType": "audio/flac",
+                    "suffix": "flac",
+                    "transcodedContentType": "audio/mpeg",
+                    "transcodedSuffix": "mp3",
+                    "duration": 240,
+                    "bitRate": 800,
+                    "path": "Artist 1/Album 1 (2001) [FLAC]/Song 6.flac",
+                    "playCount": 1,
+                    "created": "2026-01-01T00:00:00.000Z",
+                    "albumId": "110",
+                    "artistId": "102",
+                    "type": "music"
+                }
+            ]
+        }
+    }
+}

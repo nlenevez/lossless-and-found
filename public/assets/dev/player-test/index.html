@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Player gapless test</title>
+<link rel="stylesheet" href="harness.css">
+</head>
+<body>
+<h1>Gapless test</h1>
+<p>Plays three tracks cut from one continuous tone through the player engine,
+records the output and measures each boundary. Output is muted (recorded, not played).
+Fixtures: <code>sh dev/player-fixtures.sh</code>.</p>
+<p>
+  <button data-q="fmt=flac">FLAC</button>
+  <button data-q="fmt=flac&amp;nowc=1">FLAC (no WebCodecs)</button>
+  <button data-q="fmt=mp3">MP3</button>
+  <button data-q="fmt=mp3&amp;nowc=1">MP3 (no WebCodecs)</button>
+  <button data-q="fmt=flac&amp;rate=48000">FLAC resampled to 48 kHz</button>
+</p>
+<pre id="out">Pick a test.</pre>
+<script type="module" src="harness.js"></script>
+</body>
+</html>

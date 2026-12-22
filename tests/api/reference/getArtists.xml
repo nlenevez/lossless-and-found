@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<subsonic-response xmlns="http://subsonic.org/restapi" status="ok" version="1.16.1">
+   <artists ignoredArticles="The El La Los Las Le Les">
+      <index name="A">
+         <artist id="111" name="Artist 4" coverArt="ar-111" albumCount="2" />
+         <artist id="112" name="Artist 5" coverArt="ar-112" albumCount="2" />
+         <artist id="113" name="Artist 6" coverArt="ar-113" artistImageUrl="https://example.invalid/artist.jpg" albumCount="2" />
+      </index>
+      <index name="B">
+         <artist id="114" name="Artist 7" coverArt="ar-114" artistImageUrl="https://example.invalid/artist.jpg" albumCount="2" />
+         <artist id="115" name="Artist 8" coverArt="ar-115" albumCount="2" />
+      </index>
+   </artists>
+</subsonic-response>

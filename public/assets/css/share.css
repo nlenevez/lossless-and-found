@@ -1,0 +1,19 @@
+/* Share-link page (public): one album or playlist and a simple player. */
+body.sharepage { min-height: 100vh; padding-bottom: 6rem; }
+.share { max-width: 48rem; margin: 0 auto; padding: 1.5rem 16px; }
+.sharehead { display: flex; gap: 1.2rem; align-items: flex-end; flex-wrap: wrap; margin-bottom: 1.2rem; }
+.sharecover { width: 220px; height: 220px; object-fit: cover; box-shadow: 0 2px 6px var(--shadow); }
+.sharehead h1 { margin: 0 0 .3rem; }
+.sharehead .meta { color: var(--meta); margin: 0 0 .8rem; }
+.bigplay { width: 3rem; height: 3rem; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-size: 1.2rem; padding: 0; }
+.bigplay:hover { background: var(--accent-hover); }
+.sharelist { padding-left: 2rem; margin: 0; }
+.sharelist li { display: flex; justify-content: space-between; gap: 1rem; padding: .35rem 0; border-bottom: 1px solid var(--line-2); }
+.sharelist li button.link { background: none; color: var(--text); padding: 0; text-align: left; }
+.sharelist li button.link:hover { color: var(--accent); background: none; }
+.sharelist li.current button.link, .sharelist li.current .st { color: var(--accent); }
+.sharelist .dur { color: var(--muted); font-size: .9rem; }
+.shareplayer { position: fixed; left: 0; right: 0; bottom: 0; background: var(--chrome); padding: .5rem 16px; display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+.shareplayer .np { flex: 1 1 12rem; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--chrome-text); }
+.shareplayer audio { flex: 1 1 18rem; max-width: 100%; }
+@media (max-width: 600px) { .sharecover { width: 140px; height: 140px; } }

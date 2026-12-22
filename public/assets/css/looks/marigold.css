@@ -1,0 +1,19 @@
+/* Look: marigold. Layout and colours; what the new looks share is in base.css. */
+@font-face { font-family: "Instrument Sans"; src: url("/assets/fonts/instrument-sans.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+:root { --font: "Instrument Sans", system-ui, sans-serif; --chrome: #0f2a30; --chrome-text: #cfdcd9; --chrome-dim: #a9bfbc; --chrome-strong: #f3f7f4; --pane: #16363d; --pane-2: #1b3f47; --raised: #1f464f; --raised-2: #28545e; --dialog: #0f2a30; --line: #4b757d; --line-2: #254a52; --text: #e4edea; --soft: #c8d8d5; --meta: #adc2bf; --muted: #9db6b3; --strong: #fbfdfb; --accent: #f5b93c; --accent-hover: #ffcd62; --on-accent: #1b2a22; --flash: #4a4a24; --error: #ff9d8f; --row-alt: transparent; --th: transparent; --card: transparent; --card-text: #e4edea; --card-muted: #9db6b3; --noart: #9db6b3; --ring: #28545e; --shadow: rgba(0,0,0,.4); --btn: #28545e; --btn-text: #fbfdfb; --input: #1f464f; --input-text: #fbfdfb; --input-line: #4b757d; --backdrop: rgba(0,0,0,.6); color-scheme: dark; }
+:root[data-theme="light"] { --chrome: #dbe7e6; --chrome-text: #23454c; --chrome-dim: #3c5c62; --chrome-strong: #0c262c; --pane: #f8fbfb; --pane-2: #eef4f4; --raised: #e3eded; --raised-2: #cfdfdf; --dialog: #ffffff; --line: #a3bcbd; --line-2: #d5e2e2; --text: #17343a; --soft: #2b4b51; --meta: #45636a; --muted: #4d6a70; --strong: #0c262c; --accent: #8a5a00; --accent-hover: #6f4800; --on-accent: #ffffff; --flash: #fdeabf; --error: #b3261e; --row-alt: transparent; --th: transparent; --card: transparent; --card-text: #17343a; --card-muted: #4d6a70; --noart: #4d6a70; --ring: #cfdfdf; --shadow: rgba(12,30,34,.16); --btn: #cfdfdf; --btn-text: #0c262c; --input: #ffffff; --input-text: #0c262c; --input-line: #a3bcbd; --backdrop: rgba(0,0,0,.35); color-scheme: light; }
+@media (prefers-color-scheme: light) { :root[data-theme="system"] { --chrome: #dbe7e6; --chrome-text: #23454c; --chrome-dim: #3c5c62; --chrome-strong: #0c262c; --pane: #f8fbfb; --pane-2: #eef4f4; --raised: #e3eded; --raised-2: #cfdfdf; --dialog: #ffffff; --line: #a3bcbd; --line-2: #d5e2e2; --text: #17343a; --soft: #2b4b51; --meta: #45636a; --muted: #4d6a70; --strong: #0c262c; --accent: #8a5a00; --accent-hover: #6f4800; --on-accent: #ffffff; --flash: #fdeabf; --error: #b3261e; --row-alt: transparent; --th: transparent; --card: transparent; --card-text: #17343a; --card-muted: #4d6a70; --noart: #4d6a70; --ring: #cfdfdf; --shadow: rgba(12,30,34,.16); --btn: #cfdfdf; --btn-text: #0c262c; --input: #ffffff; --input-text: #0c262c; --input-line: #a3bcbd; --backdrop: rgba(0,0,0,.35); color-scheme: light; } }
+
+.topnav { gap: .3rem; margin-left: 1rem; }
+.topnav a { padding: .4rem .85rem; border-radius: 99px; }
+.topnav a.on { background: var(--raised-2); } .topnav a.on .ico { color: var(--accent); }
+.search input { border-radius: 99px; }
+.left .brand { padding: 1rem .9rem 1.1rem; }
+.tabs a.on { background: var(--accent); color: var(--on-accent); }
+.fname { font-size: 2.3rem; font-weight: 650; } .bigcover { border-radius: 6px; }
+@media (min-width: 901px) { .main { border-top-left-radius: 14px; } body.shell { background: var(--chrome); } }
+.right { background: var(--chrome); border-left: 0; }
+@media (max-width: 900px) {
+  .topnav { gap: 0; margin: 0; } .topnav a { padding: .4rem .45rem; } .fname { font-size: 1.7rem; }
+  .search input { padding: .45rem .8rem; }
+}

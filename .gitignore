@@ -1,0 +1,7 @@
+/vendor/
+/var/
+/config/config.php
+/config/secret.key
+/dev/data/
+/dev/library/
+/.env

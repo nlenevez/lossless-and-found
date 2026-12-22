@@ -1,0 +1,1 @@
+Lossless and Found is open source under the Apache 2.0 licence, and builds on other people's open source work: see `CREDITS.md` in the project. The artists, albums and people in the pictures are invented.

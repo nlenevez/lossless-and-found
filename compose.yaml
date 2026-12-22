@@ -1,0 +1,43 @@
+# Lossless and Found with its database. Copy .env.example to .env first.
+name: lossless-and-found
+
+services:
+  app:
+    build: .
+    image: lossless-and-found
+    restart: unless-stopped
+    init: true
+    depends_on:
+      db: { condition: service_healthy }
+    ports: ["${LAF_LISTEN:-127.0.0.1:8080}:80"]
+    environment:
+      LAF_DB_PASSWORD: ${LAF_DB_PASSWORD:?set it in .env}
+      LAF_URL: ${LAF_URL:-http://localhost:8080}
+      LAF_TRUSTED_PROXIES: ${LAF_TRUSTED_PROXIES:-}
+      LAF_TIMEZONE: ${LAF_TIMEZONE:-UTC}
+      TZ: ${LAF_TIMEZONE:-UTC}
+    volumes:
+      - data:/data
+      - { type: bind, source: "${LAF_MUSIC:?set it in .env}", target: /music, read_only: true, bind: { create_host_path: false } }
+      # An additional library: any folder, in any layout. The name after /libraries/ is what people see.
+      # - { type: bind, source: /srv/singles, target: /libraries/Singles, read_only: true, bind: { create_host_path: false } }
+
+  db:
+    image: mysql:8.4
+    restart: unless-stopped
+    # So that search finds one-letter and common words.
+    command: ["--innodb-ft-min-token-size=1", "--innodb-ft-enable-stopword=0", "--skip-name-resolve", "--disable-log-bin"]
+    environment:
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+      MYSQL_DATABASE: laf
+      MYSQL_USER: laf
+      MYSQL_PASSWORD: ${LAF_DB_PASSWORD:?set it in .env}
+    volumes: ["db:/var/lib/mysql"]
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -ulaf -p\"$$MYSQL_PASSWORD\" --silent"]
+      interval: 3s
+      retries: 60
+
+volumes:
+  data:
+  db:

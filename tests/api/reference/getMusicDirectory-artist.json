@@ -1,0 +1,38 @@
+{
+    "subsonic-response": {
+        "status": "ok",
+        "version": "1.16.1",
+        "directory": {
+            "id": "123",
+            "name": "Artist 1",
+            "child": [
+                {
+                    "id": "122",
+                    "parent": "123",
+                    "isDir": true,
+                    "title": "Album 5 (2001) [FLAC]",
+                    "album": "Album 5",
+                    "artist": "Artist 1",
+                    "year": 2001,
+                    "genre": "Rock",
+                    "coverArt": "122",
+                    "playCount": 1,
+                    "created": "2026-01-01T00:00:00.000Z"
+                },
+                {
+                    "id": "127",
+                    "parent": "123",
+                    "isDir": true,
+                    "title": "Album 4 (2001) [FLAC]",
+                    "album": "Album 4",
+                    "artist": "Artist 1",
+                    "year": 2001,
+                    "genre": "Rock",
+                    "coverArt": "127",
+                    "playCount": 1,
+                    "created": "2026-01-01T00:00:00.000Z"
+                }
+            ]
+        }
+    }
+}

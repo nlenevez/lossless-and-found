@@ -1,0 +1,16 @@
+*
+!bin
+!src
+!public
+!templates
+!migrations
+!deploy/docker
+!deploy/imagemagick-policy.xml
+!deploy/php-zz-laf.ini
+!composer.json
+!composer.lock
+!VERSION
+!LICENSE
+!NOTICE
+!CREDITS.md
+public/assets/dev

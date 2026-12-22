@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<subsonic-response xmlns="http://subsonic.org/restapi" status="ok" version="1.16.1">
+   <indexes lastModified="1767225600000" ignoredArticles="The El La Los Las Le Les">
+      <index name="A">
+         <artist id="116" name="Artist 9" artistImageUrl="https://example.invalid/artist.jpg" />
+         <artist id="117" name="Artist 10" artistImageUrl="https://example.invalid/artist.jpg" />
+      </index>
+      <index name="B">
+         <artist id="119" name="Artist 7" artistImageUrl="https://example.invalid/artist.jpg" />
+         <artist id="120" name="Artist 12" artistImageUrl="https://example.invalid/artist.jpg" />
+      </index>
+   </indexes>
+</subsonic-response>

@@ -1,0 +1,27 @@
+{
+    "subsonic-response": {
+        "status": "ok",
+        "version": "1.16.1",
+        "user": {
+            "username": "user1",
+            "email": "scrubbed@example.invalid",
+            "scrobblingEnabled": false,
+            "adminRole": false,
+            "settingsRole": true,
+            "downloadRole": true,
+            "uploadRole": false,
+            "playlistRole": true,
+            "coverArtRole": true,
+            "commentRole": false,
+            "podcastRole": false,
+            "streamRole": true,
+            "jukeboxRole": true,
+            "shareRole": true,
+            "videoConversionRole": false,
+            "avatarLastChanged": "2026-01-01T00:00:00.000Z",
+            "folder": [
+                0
+            ]
+        }
+    }
+}

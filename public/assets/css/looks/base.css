@@ -1,0 +1,90 @@
+/* Shared by every look except Classic (loaded only for those: layout.php, app.js applyLook).
+   Markup is the same for all looks: Classic shows the characters in the page, the others hide
+   them (.gl, font-size: 0) and draw the icons in /assets/icons/ui/ instead. */
+.gl, .classic { display: none; }
+.newlook { display: inline; }
+select { color-scheme: inherit; }
+
+/* Icons */
+.topnav .ico, .burger, .search button, #pstar, #prepeat, #pshuffle, #pprev, #pplay, #pnext, #pqueue, #pright, #rclose, .bigplay,
+.tracks .acts button, .actions [data-act=star], .queue [data-q=close], .tracks td.edit button, th.dur { font-size: 0 !important; line-height: 0; }
+.topnav .ico::before, .burger::before, .search button::before, #pstar::before, #prepeat::before, #pshuffle::before, #pprev::before, #pplay::before, #pnext::before,
+#pqueue::before, #pright::before, #rclose::before, .bigplay::before, .tracks .acts button::before, .actions button::before, .queue [data-q=close]::before,
+.tracks td.edit button::before, th.dur::before, .menu .mi::before {
+  content: ""; display: inline-block; flex: none; width: 1.2rem; height: 1.2rem; vertical-align: middle; background: currentColor;
+  -webkit-mask: var(--i) center / contain no-repeat; mask: var(--i) center / contain no-repeat; }
+.topnav [data-nav=home] { --i: url("/assets/icons/ui/home.svg"); } .topnav [data-nav=index] { --i: url("/assets/icons/ui/index.svg"); }
+.topnav [data-nav=playing] { --i: url("/assets/icons/ui/playing.svg"); } .topnav [data-nav=starred], #pstar, [data-act=star-track], [data-act=star] { --i: url("/assets/icons/ui/starred.svg"); }
+[data-act=star-track].on, [data-act=star].on, #pstar.on { --i: url("/assets/icons/ui/starfull.svg"); color: var(--accent) !important; }
+.topnav [data-nav=playlists] { --i: url("/assets/icons/ui/playlists.svg"); } .topnav [data-nav=stats] { --i: url("/assets/icons/ui/stats.svg"); }
+.burger { --i: url("/assets/icons/ui/menu.svg"); } .search button { --i: url("/assets/icons/ui/search.svg"); }
+.mi-out { --i: url("/assets/icons/ui/out.svg"); } .mi-gear { --i: url("/assets/icons/ui/gear.svg"); } .mi-health { --i: url("/assets/icons/ui/health.svg"); }
+.mi-artists { --i: url("/assets/icons/ui/people.svg"); } .mi-folders { --i: url("/assets/icons/ui/folder.svg"); }
+#prepeat { --i: url("/assets/icons/ui/repeat.svg"); } #pshuffle, [data-act=shuffle] { --i: url("/assets/icons/ui/shuffle.svg"); }
+#pprev { --i: url("/assets/icons/ui/prev.svg"); } #pnext { --i: url("/assets/icons/ui/next.svg"); }
+#pplay, .bigplay, [data-act=play], [data-act=play-all] { --i: url("/assets/icons/ui/play.svg"); } #pplay[aria-label=Pause], #splay[aria-label=Pause] { --i: url("/assets/icons/ui/pause.svg"); }
+#pqueue { --i: url("/assets/icons/ui/queue.svg"); } #pright { --i: url("/assets/icons/ui/people.svg"); }
+#rclose, .queue [data-q=close], [data-act=pl-remove] { --i: url("/assets/icons/ui/close.svg"); }
+[data-act=add], [data-act=add-all] { --i: url("/assets/icons/ui/add.svg"); } [data-act=next] { --i: url("/assets/icons/ui/after.svg"); }
+[data-act=share-link], [data-act=pl-visibility] { --i: url("/assets/icons/ui/link.svg"); } [data-act=pl-copy] { --i: url("/assets/icons/ui/copy.svg"); }
+[data-act=pl-rename] { --i: url("/assets/icons/ui/edit.svg"); } [data-act=pl-delete] { --i: url("/assets/icons/ui/trash.svg"); } th.dur { --i: url("/assets/icons/ui/clock.svg"); }
+.controls .big::before, .bigplay::before { width: 1.45rem; height: 1.45rem; }
+th.dur::before { width: 1rem; height: 1rem; }
+.actions [data-act=star] { gap: 0; } .actions [data-act=star]::after { content: "Star"; font-size: .92rem; line-height: 1.45; margin-left: .45rem; }
+
+/* Navigation */
+.topnav a, .menu .mi { display: flex; align-items: center; gap: .6rem; }
+.topnav .ico { margin: 0; line-height: 1; }
+.menu form { margin: 0; order: 2; }
+.tabs { display: flex; flex-wrap: wrap; gap: .25rem; }
+.tabs a, .tabs a:last-child { margin: 0; padding: .3rem .8rem; border: 0; border-radius: 99px; text-transform: none; font-size: .92rem; font-weight: 500; letter-spacing: 0; color: var(--meta); }
+.tabs a.on { border: 0; padding-bottom: .3rem; background: var(--raised-2); color: var(--strong); }
+.pager a, .crumbs a { color: var(--meta); } .pager a:hover, .crumbs a:hover { color: var(--accent); }
+.search { position: relative; align-items: center; }
+.search input { border: 0; background: var(--raised); color: var(--strong); padding: .5rem 1rem .5rem 2.5rem; }
+.search input::placeholder { color: var(--muted); opacity: 1; }
+.search button { position: absolute; left: .4rem; color: var(--muted); }
+.search button:hover { background: none; color: var(--accent); }
+.sideindex .lethead { background: none; color: var(--muted); font-size: .8rem; margin: .7rem .4rem .1rem; padding: .1rem .5rem; }
+.sideindex .lethead .up { display: none; }
+.libswitch button.on { background: var(--strong); color: var(--pane); }
+
+/* Tables: rules, not stripes */
+th, .actions, .tile .k, .queue .qbar button, .sortby, .sortby button.link, .tracks th button.thsort { text-transform: none; letter-spacing: 0; }
+table th, .tracks th { font-size: .84rem; font-weight: 500; color: var(--muted); border-bottom: 1px solid var(--line-2); }
+tbody tr:nth-child(odd), tbody tr:nth-child(even) { background: none; }
+tbody td { border-bottom: 1px solid var(--line-2); }
+.tracks tbody tr:hover { background: var(--raised); }
+.tracks td { padding: .55rem .5rem; vertical-align: middle; } .tracks td input[type=checkbox] { display: block; margin: 0 auto; }
+td button { white-space: nowrap; }
+.tracks .song { font-style: normal; font-weight: 500; }
+.tracks .acts { width: 6.6rem; } .tracks .acts button { vertical-align: middle; padding: 0 .16rem; color: var(--muted); }
+.tracks .acts button::before { width: 1.1rem; height: 1.1rem; }
+.tracks td.num, .tracks td.dur { font-variant-numeric: tabular-nums; color: var(--muted); }
+.tracks tr.current td { color: var(--accent); }
+
+/* Album and playlist header */
+.meta { display: flex; flex-wrap: wrap; gap: .2rem 1.1rem; align-items: center; margin-top: .2rem; }
+.meta .fmt { display: inline-block; border: 1px solid var(--line); border-radius: 4px; padding: 0 .4rem; font-size: .8rem; }
+.crumbs a ~ a::before { content: "/"; margin: 0 .45rem; opacity: .6; display: inline-block; }
+.actions { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; font-weight: 500; margin-top: .9rem; }
+.actions button { display: inline-flex; gap: .45rem; align-items: center; text-transform: none; letter-spacing: 0; font-size: .92rem; font-weight: 500; padding: .35rem .8rem; border-radius: 99px; background: var(--raised); color: var(--text); }
+.actions button:hover { background: var(--raised-2); color: var(--strong); }
+.played { font-weight: 400; font-size: .88rem; color: var(--meta); margin-left: .4rem; }
+@media (min-width: 901px) { .bigcover { width: 16rem; height: 16rem; } }
+
+/* Covers without a white frame */
+.card { border-radius: 0; box-shadow: none; overflow: visible; }
+.card:hover { outline: 0; color: var(--text); }
+.card .art { overflow: hidden; border-radius: 4px; } .card:hover .art { outline: 3px solid var(--accent); outline-offset: 2px; }
+.card .t { padding: .55rem 0 0; color: var(--strong); } .card .s, .card .s:last-child { padding: 0; }
+
+.controls button, .player .right button { display: inline-flex; align-items: center; justify-content: center; }
+.progress, .progress #progbar { border-radius: 3px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 900px) {
+  .tabs { flex-wrap: nowrap; } .tabs a { flex: none; }
+  .topnav .ico::before { width: 1.35rem; height: 1.35rem; }
+  .tracks .acts { width: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .card { transition: none; } }

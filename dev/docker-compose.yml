@@ -1,0 +1,41 @@
+# Local dev stack: nginx + php-fpm 8.6 + MySQL 8.4 on high ports.
+#   docker compose -f dev/docker-compose.yml up -d --build
+#   http://127.0.0.1:18080/
+name: laf-dev
+
+services:
+  db:
+    image: mysql:8.4
+    # Match production FULLTEXT behaviour ("Set up MySQL" in the install guide): index 1-char words, no stopwords.
+    command: ["--innodb-ft-min-token-size=1", "--innodb-ft-enable-stopword=0", "--skip-name-resolve", "--disable-log-bin"]
+    environment:
+      MYSQL_ROOT_PASSWORD: devroot
+      MYSQL_DATABASE: laf
+      MYSQL_USER: laf
+      MYSQL_PASSWORD: devpass
+    ports: ["127.0.0.1:13316:3306"]
+    volumes: ["./data/mysql:/var/lib/mysql"]
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-pdevroot"]
+      interval: 3s
+      retries: 30
+
+  php:
+    build: .
+    image: laf-dev-php
+    environment:
+      LAF_CONFIG: /app/dev/config.dev.php
+    volumes:
+      - "..:/app"
+      - "./library:/library:ro"     # fixture library, read-only like production
+    depends_on:
+      db: { condition: service_healthy }
+
+  web:
+    image: nginx:1.30-alpine
+    ports: ["127.0.0.1:18080:80"]
+    volumes:
+      - "./nginx.conf:/etc/nginx/conf.d/default.conf:ro"
+      - "..:/app:ro"
+      - "./library:/library:ro"
+    depends_on: [php]

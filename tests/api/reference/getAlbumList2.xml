@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<subsonic-response xmlns="http://subsonic.org/restapi" status="ok" version="1.16.1">
+   <albumList2>
+      <album id="106" name="Album 2" artist="Artist 2" artistId="107" coverArt="al-106" songCount="10" duration="240" playCount="1" created="2026-01-01T00:00:00.000Z" year="2001" genre="Rock" />
+      <album id="108" name="Album 3" artist="Artist 3" artistId="109" coverArt="al-108" songCount="10" duration="240" playCount="1" created="2026-01-01T00:00:00.000Z" year="2001" genre="Rock" />
+   </albumList2>
+</subsonic-response>
