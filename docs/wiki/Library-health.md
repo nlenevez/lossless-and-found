@@ -32,18 +32,12 @@ Problems are grouped by album folder. Choose a check at the top to see only that
 | No cover art | Add `cover.jpg` to the folder |
 | Unreadable files | The file is damaged: copy or rip it again |
 | Audio outside an album | Move the songs into an artist and album folder |
-| Possible collection folders | The folder seems to hold albums by many artists. Add it to [`collection_folders`](Configuration#optional-settings), or ignore it |
+| Possible collection folders | The folder seems to hold albums by many artists. Add it to the [folders with many artists](Configuration#in-the-browser), or ignore it |
 
 A tag editor such as [MusicBrainz Picard](https://picard.musicbrainz.org/) or [Mp3tag](https://www.mp3tag.de/en/) can fix many songs at once.
 
 ## Show the path from your own computer
 
-If you reach the music over the network, Lossless and Found can show the path you would use, ready to copy. In `config.php`:
-
-```php
-'library_share_paths' => ['Music' => '\\\\nas\\music'],
-```
-
-In this file each `\` is typed twice, so that one means `\\nas\music`.
+If you reach the music over the network, Lossless and Found can show the path you would use, ready to copy. In [**Settings > Server**](Configuration#in-the-browser), fill in where you find the library, such as `\\nas\music`.
 
 With a Windows path like this, the CSV file also gets a `command` column. For problems with one clear fix, it holds a PowerShell command that makes it. Read each command before you run it: it changes your files.

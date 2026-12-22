@@ -5,6 +5,7 @@ namespace Laf\Scan;
 
 use Laf\Config;
 use Laf\Db;
+use Laf\Settings;
 use Laf\Slug;
 
 /**
@@ -61,6 +62,8 @@ final class Scanner
             return 0;
         }
 
+        $redo = Settings::rederiveToken();
+        $this->rederive = $this->rederive || $redo !== null;
         // One alert when scans start failing, not one an hour until it is fixed.
         $failing = Db::value("SELECT outcome FROM scan_run WHERE mode <> 'dry_run' ORDER BY id DESC LIMIT 1");
         // We hold the lock, so any run still marked 'running' was killed.
@@ -108,6 +111,9 @@ final class Scanner
             }
         }
 
+        if ($redo !== null && $outcome === 'ok' && !$this->dryRun) {
+            Settings::rederived($redo);
+        }
         $this->stats['covers_generated'] = $this->covers->generated;
         Db::run('UPDATE scan_run SET finished_at = ?, outcome = ?, preflight_json = ?, folders_seen = ?, folders_changed = ?, tracks_added = ?, tracks_changed = ?, tracks_missing = ?, covers_generated = ?, albums_without_art = ?, health_issues = ?, error = ? WHERE id = ?', [
             Db::now(), $outcome, json_encode($preflights), $this->stats['folders_seen'], $this->stats['folders_changed'],

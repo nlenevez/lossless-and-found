@@ -26,14 +26,27 @@ final class Config
 
     public static function get(string $key, mixed $default = null): mixed
     {
+        [$found, $value] = self::file($key);
+        return $found ? $value : (array_key_exists($key, Settings::DEFAULTS) ? Settings::get($key) : $default);
+    }
+
+    /** Is it set in config.php? Then it can't be changed in the browser. */
+    public static function inFile(string $key): bool
+    {
+        return self::file($key)[0];
+    }
+
+    /** @return array{0:bool, 1:mixed} */
+    private static function file(string $key): array
+    {
         $node = self::load();
         foreach (explode('.', $key) as $part) {
             if (!is_array($node) || !array_key_exists($part, $node)) {
-                return $default;
+                return [false, null];
             }
             $node = $node[$part];
         }
-        return $node;
+        return [true, $node];
     }
 
     public static function varDir(string $sub = ''): string

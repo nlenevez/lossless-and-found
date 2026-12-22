@@ -98,11 +98,11 @@ docker compose start app
 
 ## Other settings
 
-For anything in [Configuration](Configuration) that `.env` doesn't cover, make a `config.php` with only the settings you want to change:
+Most settings are in the browser, in [**Settings > Server**](Configuration#in-the-browser). For anything in [Configuration](Configuration#in-configphp) that neither that page nor `.env` covers, make a `config.php` with only the settings you want to change:
 
 ```php
 <?php
-return ['collection_folders' => ['Compilations', 'Soundtracks', 'Various']];
+return ['hsts' => 'max-age=31536000; includeSubDomains'];
 ```
 
 ```sh

@@ -98,7 +98,6 @@ Change these lines and leave the rest for now:
 |---|---|
 | `'pass'` | The database password from step 3 |
 | `'base_url'` | `'http://music.example.com'` with your own address. Use `http` for now, even if you are going to have HTTPS: it is switched on in step 8 |
-| `'timezone'` | Your own, such as `'Europe/London'` ([list](https://www.php.net/manual/en/timezones.php)) |
 | `'music_folders'` | Nothing, if your music is in `/srv/music` and you used `my-music` in step 4 |
 
 [Configuration](Configuration) explains every setting.
@@ -180,6 +179,8 @@ The setup page checks your server, then you choose a username and password and s
 ![The setup page: checks of the server, then a form for your account](images/setup.png)
 
 The first scan starts within a minute and reads every file; as a guide, count on a few minutes for every thousand songs. The home page shows how far it has got.
+
+Then choose your time zone in **Settings > Server**. The other [settings](Configuration#in-the-browser) there can stay as they are.
 
 ## 8. Turn on HTTPS
 

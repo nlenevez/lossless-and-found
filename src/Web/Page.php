@@ -23,7 +23,7 @@ final class Page
      */
     public const LOOKS = ['classic' => 'Classic', 'marigold' => 'Marigold', 'shelf' => 'Shelf', 'sleeve' => 'Sleeve'];
 
-    /** data-look for <html>: the user's choice, else the site's (config default_look), else Classic. */
+    /** data-look for <html>: the user's choice, else the site's (Settings > Server). */
     public static function look(?array $s): string
     {
         $l = $s ? (string) self::settings($s)['look'] : self::defaultLook();
@@ -32,7 +32,7 @@ final class Page
 
     private static function defaultLook(): string
     {
-        return (string) \Laf\Config::get('default_look', 'classic');
+        return (string) \Laf\Config::get('default_look');
     }
 
     /**
@@ -102,7 +102,7 @@ final class Page
             return View::render($template, $vars, $status);
         }
         $titles = ['settings_personal' => 'Personal', 'settings_devices' => 'Devices', 'settings_password' => 'Password',
-            'settings_shares' => 'Shares', 'settings_security' => 'Two-factor', 'settings_users' => 'Users', 'settings_health' => 'Library health', 'settings_audit' => 'Audit'];
+            'settings_shares' => 'Shares', 'settings_security' => 'Two-factor', 'settings_users' => 'Users', 'settings_health' => 'Library health', 'settings_audit' => 'Audit', 'settings_server' => 'Server'];
         return self::render($template, $vars + ['inShell' => true], 'Settings: ' . ($titles[$template] ?? ''), 'settings', $status);
     }
 

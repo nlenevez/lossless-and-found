@@ -17,6 +17,7 @@ use Laf\Scan\Scanner;
 
 require dirname(__DIR__) . '/vendor/autoload.php';
 Config::load();
+\Laf\Settings::useTimezone();
 ini_set('memory_limit', '1G');
 
 $opts = getopt('', ['verify', 'dry-run', 'quiet', 'rederive']);

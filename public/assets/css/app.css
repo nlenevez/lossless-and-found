@@ -47,7 +47,7 @@ a:hover { color: var(--accent); }
 button, input { font: inherit; }
 button { background: var(--btn); color: var(--btn-text); border: 0; border-radius: 6px; padding: .4em .95em; font-weight: 500; cursor: pointer; }
 button:hover { background: var(--accent); color: var(--on-accent); }
-input { background: var(--input); color: var(--input-text); border: 1px solid var(--input-line); border-radius: 6px; padding: .4em .6em; }
+input, textarea { background: var(--input); color: var(--input-text); border: 1px solid var(--input-line); border-radius: 6px; padding: .4em .6em; }
 code { background: var(--raised-2); padding: .1em .35em; border-radius: 2px; font-family: ui-monospace, Menlo, monospace; }
 .wrap { word-break: break-all; }
 .error { color: var(--error); }
@@ -143,3 +143,11 @@ input.sharelink { width: 100%; min-width: 16rem; font-size: .8rem; }
 .checks li > span:last-child { color: var(--muted); font-size: .9rem; } .checks .state { float: right; font-size: .85rem; color: var(--muted); }
 .checks .bad .state { color: var(--error); font-weight: 600; } .checks .bad > span:last-child { color: var(--strong); }
 .auth-box button.plain { background: var(--raised-2); color: var(--strong); }
+
+/* Settings > Server */
+.server { max-width: 46rem; }
+.server .stack { max-width: 34rem; } .server .stack label { display: block; margin: .2rem 0; } .server .stack h2 { margin: 1.2rem 0 0; } .server .stack input:not([type=number]), .server .stack textarea, .server .stack select { display: block; width: 100%; margin-top: .3rem; }
+.server textarea { font: inherit; resize: vertical; } .server .stack .with { display: flex; align-items: center; gap: .6rem; margin-top: .3rem; color: var(--muted); } .server .stack .with input { width: 7rem; }
+.server .note { display: block; margin-top: .25rem; color: var(--muted); font-size: .85rem; }
+.server .row { display: flex; align-items: center; gap: .9rem; flex-wrap: wrap; }
+.server :disabled { opacity: .6; cursor: default; }

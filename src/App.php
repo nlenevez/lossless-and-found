@@ -24,6 +24,7 @@ final class App
         self::routes($r);
 
         try {
+            Settings::useTimezone();
             // Subsonic API: its own auth (app passwords / API keys / tokens), its own
             // responses. See src/Api/.
             if ($path === '/rest' || str_starts_with($path, '/rest/')) {
@@ -350,6 +351,12 @@ final class App
         $r->post('/settings/health/issue/{id}/{action}', static fn (array $p): Response => in_array($p['action'], ['ignore', 'unignore'], true)
             ? \Laf\Web\HealthPage::setIgnored((int) $p['id'], $p['action'] === 'ignore')
             : Response::notFound());
+
+        // --- Settings → Server (admin) ----------------------------------------
+        $r->get('/settings/server', static fn (): Response => \Laf\Web\ServerPage::show());
+        $r->get('/settings/server/check', static fn (): Response => \Laf\Web\ServerPage::show(true));
+        $r->post('/settings/server', static fn (): Response => \Laf\Web\ServerPage::save());
+        $r->post('/settings/server/scan', static fn (): Response => \Laf\Web\ServerPage::scan());
 
         // --- Settings → Audit (admin): /settings/audit[/<tab>][/<page>] ------
         $r->get('/settings/audit', static fn (): Response => \Laf\Web\AuditPage::show(null, 1));
@@ -684,7 +691,7 @@ final class App
     private static function reauthBack(): string
     {
         $b = $_POST['back'] ?? $_GET['back'] ?? '';
-        return in_array($b, ['users', 'security'], true) ? $b : 'devices';
+        return in_array($b, ['users', 'security', 'server'], true) ? $b : 'devices';
     }
 
     private static function devices(?string $newPassword, ?string $error = null): Response

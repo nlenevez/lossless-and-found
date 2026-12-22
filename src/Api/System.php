@@ -3,9 +3,8 @@ declare(strict_types=1);
 
 namespace Laf\Api;
 
-use Laf\Audit;
-use Laf\Config;
 use Laf\Db;
+use Laf\Scan\Request as ScanRequest;
 
 /** System, users, scanning, and the out-of-scope features. */
 final class System
@@ -111,7 +110,7 @@ final class System
         $count = (int) Db::value('SELECT COUNT(*) FROM track t JOIN folder f ON f.id = t.folder_id WHERE ' . Lib::songVisible());
         $folders = (int) Db::value('SELECT COUNT(*) FROM folder f WHERE f.present = 1 AND f.track_count > 0 AND f.music_folder_id IN (' . Lib::mfIn() . ')');
         return ['scanStatus' => [
-            'scanning' => $running || is_file(Config::varDir('scan.request')),
+            'scanning' => $running || ScanRequest::waiting(),
             'count' => $count,
             'folderCount' => $folders,
             'lastScan' => Lib::date($last['finished_at'] ?? null),
@@ -124,11 +123,7 @@ final class System
         if (!Lib::admin()) {
             throw ApiError::notAuthorised();
         }
-        $flag = Config::varDir('scan.request');
-        if (!is_file($flag)) {
-            @file_put_contents($flag, json_encode(['by' => Lib::$user['username'], 'at' => gmdate('c'), 'via' => 'api']) . "\n", LOCK_EX);
-            Audit::log('scan_requested', Lib::$uid, ['via' => 'api']);
-        }
+        ScanRequest::add(Lib::$uid, (string) Lib::$user['username'], 'api');
         return self::scanStatus();
     }
 }

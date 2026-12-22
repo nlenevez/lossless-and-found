@@ -39,7 +39,7 @@ The first library in the list is the one people see on Home.
 
 - **Artist folder, then album folder, then songs.** That is all Lossless and Found needs to play them. The year, format and numbers in the names are what [Library health](Library-health) checks for.
 - **Albums on several discs:** use a folder for each disc (`CD1`, `CD2`), or keep them together with three-digit numbers: `101` is disc 1, track 1. Disc folders show up as separate albums.
-- **Compilations:** folders named in `collection_folders`, normally `Compilations` and `Soundtracks`, hold albums by many artists.
+- **Compilations:** folders such as `Compilations` and `Soundtracks` hold albums by many artists. An admin can add others in [**Settings > Server**](Configuration#in-the-browser).
 - **Covers:** `cover.jpg` in the album folder. `folder`, `front` and `album` work too, as `.jpg` or `.png`. Otherwise Lossless and Found uses the largest picture in the folder, or the one inside the songs.
 - **Artist pictures:** `artist.jpg` in the artist folder.
 

@@ -10,7 +10,7 @@ If you followed [Installing](Installing#7-scan-and-add-yourself), they run by th
 - **Every Sunday morning**, checking every folder and file, to catch changes the hourly scan can't see.
 - **Within a minute of being asked for.** Some Subsonic apps have a "scan" button. It works for admins only.
 
-To scan now, on the server:
+To scan now, press **Scan now** in [**Settings > Server**](Configuration#in-the-browser). Or, on the server:
 
 ```sh
 cd /var/www/laf
@@ -57,9 +57,9 @@ The notice goes away after the next good scan.
 
 A scan stops when more than a tenth of a library's top-level folders have gone. To let one through:
 
-1. In `config.php`, lower `min_top_level_ratio`, for example to `0.10`.
-2. Run a scan.
-3. Put it back to `0.90`.
+1. In **Settings > Server**, raise "Stop a scan if more than this much of a library is gone" to 90%.
+2. Press **Scan now**, and wait for the scan to finish.
+3. Put it back to 10%.
 
 ## Music that doesn't appear
 

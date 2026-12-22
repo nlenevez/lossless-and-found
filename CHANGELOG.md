@@ -10,6 +10,18 @@ Every change gets a new version: the number in `VERSION`, an entry here and a gi
 - `sh dev/check-version.sh` (part of `dev/test-php.sh`) fails if something changed without a new
   version.
 
+## 0.12.0 (2026-12-22)
+
+- **Settings > Server,** for admins: change limits, time zone, how long people stay logged in, the look
+  for new people, the Sonos format, folders with many artists, network paths and when a scan stops.
+  Changes need a fresh two-factor code and are on the audit page.
+- **Scan now,** and a check of the music folders, ffmpeg, storage and address, are on the same page.
+- A value in `config.php` still wins, and shows on the page as set in the config file. To change it in
+  the browser, take its line out of `config.php`.
+- After changing the folders with many artists in the browser, the next scan sorts those albums again
+  by itself.
+- Without `default_look`, the look is now Shelf, as in the example config. It was Classic.
+
 ## 0.11.0 (2026-12-22)
 
 - **Setup page:** a new server now opens on a page that checks the music folders, ffmpeg, cover art,

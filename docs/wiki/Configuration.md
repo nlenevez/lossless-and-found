@@ -1,6 +1,32 @@
 # Configuration
 
-All server settings are in one file, `config/config.php`. There is no settings page for them in the browser. Start from `config/config.example.php`, which holds the same settings with short notes.
+Most settings are in the browser, in [**Settings > Server**](#in-the-browser). The ones that say where things are on the server stay in a file, [`config/config.php`](#in-configphp).
+
+## In the browser
+
+![Settings, Server: scanning, a check of the server, and the settings](images/server.png)
+
+**Settings > Server** is for admins. To change something, first confirm it's you on the **Devices** page. Changes work straight away and are listed in **Settings > Audit**.
+
+| Setting | At first | What it does |
+|---|---|---|
+| Look | Shelf | The [look](Looks-and-settings) for people who haven't chosen one, and for the login and share pages |
+| Time zone | `UTC` | For the Audit page and for what counts as "today" in statistics |
+| Sonos conversion | FLAC | What to convert songs to when a [Sonos S1](Sonos-S1) speaker can't play them |
+| Songs one person can play, or download, an hour | 300 and 1500 | [More about limits](Users-and-permissions#limits) |
+| Stay logged in for | 90 days | Counted from each person's last visit |
+| Ask again to confirm it's you after | 15 minutes | For changes to security, users and these settings |
+| Stop a scan if more than this much of a library is gone | 10% | [Protects your library](Scanning) when a disk is missing |
+| Folders that hold albums by many artists | `Compilations`, `Soundtracks` | Albums in these top-level folders are by "Various Artists" unless their tags say otherwise. The next scan sorts them again |
+| Where you find a library on your own network | None | Shown on [Library health](Library-health#show-the-path-from-your-own-computer) |
+
+**Scan now** and a check of the music folders, ffmpeg, storage and address are on the same page.
+
+If a setting says "Set in the config file", its value comes from `config.php`, which always wins. Take the line out of the file to change it in the browser.
+
+## In config.php
+
+Start from `config/config.example.php`, which has short notes. With Docker, most of this comes from [`.env`](Docker) instead.
 
 The file is PHP: keep the quotes and the comma at the end of each line. This checks it for typing mistakes:
 
@@ -14,7 +40,7 @@ sudo php -l /var/www/laf/config/config.php
 |---|---|
 | Anything | `sudo systemctl reload php8.5-fpm` |
 | `music_folders` | Also run `sudo -u www-data php bin/migrate.php`, then scan. Until you do, Lossless and Found keeps using the old libraries |
-| `collection_folders` | Also run `sudo -u www-data php bin/scan.php --rederive` |
+| `collection_folders`, if you set it here | Also run `sudo -u www-data php bin/scan.php --rederive` |
 
 Run the `php bin/…` commands from `/var/www/laf`.
 
@@ -25,7 +51,6 @@ Run the `php bin/…` commands from `/var/www/laf`.
 | `db` | How to reach MySQL: `dsn` (server, port and database name), `user` and `pass` |
 | `music_folders` | Your libraries. See [below](#libraries) |
 | `base_url` | The address people use, such as `https://music.example.com`. Starting with `https` also makes the login cookie HTTPS-only and turns on HSTS, which tells browsers never to use plain `http` for this address |
-| `timezone` | For the Audit page and for what counts as "today" in statistics. [A name from this list](https://www.php.net/manual/en/timezones.php), such as `Europe/London`. Default `UTC` |
 | `secret_key_file` | The key that protects app passwords and two-factor secrets. Default `config/secret.key`. [Back it up](Backups-and-upgrades) |
 | `var_dir` | Where Lossless and Found keeps covers and its scan lock. PHP must be able to write here. Never put it inside a library |
 
@@ -46,19 +71,13 @@ Run the `php bin/…` commands from `/var/www/laf`.
 
 | Setting | Default | What it does |
 |---|---|---|
-| `default_look` | `classic` (the example file says `shelf`) | The [look](Looks-and-settings) for people who haven't chosen one, and for the login and share pages: `classic`, `marigold`, `shelf` or `sleeve` |
 | `trusted_proxies` | None | The addresses of your [reverse proxy](Reverse-proxies). Without it, everyone behind the proxy looks like one visitor |
-| `collection_folders` | `Compilations`, `Soundtracks` | Top-level folders that hold albums by many artists. Albums in them are by "Various Artists" unless their tags say otherwise |
-| `library_share_paths` | None | Where you find each library from your own computer, shown on [Library health](Library-health#show-the-path-from-your-own-computer) |
-| `limits` | 300 and 1500 | Songs one person can fetch in an hour: `tracks_per_hour` for listening, `downloads_per_hour` for downloads. `0` means no limit. [More about limits](Users-and-permissions#limits) |
-| `scan.min_top_level_ratio` | `0.90` | A scan stops if fewer than this share of the last scan's top-level folders are there |
-| `scan.preflight_timeout_s` | `60` | How many seconds to wait for a library that doesn't answer |
 | `ffmpeg` | `/usr/bin/ffmpeg` | Where ffmpeg is. On FreeBSD, `/usr/local/bin/ffmpeg` |
-| `sonos.transcode` | `flac` | What to convert songs to when a [Sonos S1](Sonos-S1) speaker can't play them: `flac` or `mp3` |
-| `sessions.lifetime_days` | `90` | How long people stay logged in, counted from their last visit |
-| `sessions.sensitive_recheck_minutes` | `15` | How long after you confirm it's you before security changes ask again |
+| `scan.preflight_timeout_s` | `60` | How many seconds to wait for a library that doesn't answer |
 | `hsts` | `max-age=31536000` | The HSTS header sent when `base_url` is `https`. Use `'max-age=31536000; includeSubDomains'` only if every subdomain has HTTPS. `''` turns it off |
 | `accel` | `/_media/` and `/_covers/` | Internal nginx locations. Only change them if you change `nginx.conf` to match |
+
+The settings in the browser can be set here too, which stops them being changed there: `default_look`, `timezone`, `sonos.transcode`, `limits.tracks_per_hour`, `limits.downloads_per_hour`, `sessions.lifetime_days`, `sessions.sensitive_recheck_minutes`, `scan.min_top_level_ratio` (such as `0.90`: the share of folders that must still be there), `collection_folders` and `library_share_paths`.
 
 A name with a dot is a setting inside a group: `scan.min_top_level_ratio` is `min_top_level_ratio` inside `'scan' => [ … ]`.
 

@@ -14,10 +14,7 @@
   <p class="hint">Without Docker<br><code>sudo -u www-data php bin/setup-code.php</code></p>
 <?php else: ?>
   <h1>Your server</h1>
-  <ul class="checks">
-    <?php foreach ($checks as $c): ?><li class="<?= $c['ok'] ? 'ok' : 'bad' ?>"><strong><?= e($c['what']) ?></strong> <span class="state"><?= $c['ok'] ? 'OK' : 'Needs attention' ?></span><br><span><?= e($c['detail']) ?></span></li>
-    <?php endforeach; ?>
-  </ul>
+  <?php require __DIR__ . '/_checks.php'; ?>
   <?php if (in_array(false, array_column($checks, 'ok'), true)): ?>
   <form method="post" action="/setup"><input type="hidden" name="code" value="<?= e($code) ?>"><button type="submit" class="plain">Check again</button></form>
   <?php endif; ?>

@@ -13,6 +13,7 @@ use Laf\Http\Response;
 use Laf\Http\View;
 use Laf\Net;
 use Laf\Scan\Preflight;
+use Laf\Scan\Request;
 
 /**
  * First-time setup: checks the server and makes the first admin. Only while there are no accounts,
@@ -79,7 +80,7 @@ final class SetupPage
             Db::value("SELECT RELEASE_LOCK('laf-setup')");
         }
         if (!Db::value('SELECT 1 FROM scan_run LIMIT 1')) {
-            @file_put_contents(Config::varDir('scan.request'), json_encode(['by' => $username, 'at' => gmdate('c'), 'via' => 'setup']) . "\n", LOCK_EX);
+            Request::add($id, $username, 'setup');
         }
         Session::start($id, true);
         Audit::log('login', $id, ['2fa' => 'to set up']);
@@ -116,7 +117,7 @@ final class SetupPage
     }
 
     /** @return list<array{ok:bool, what:string, detail:string}> */
-    private static function checks(): array
+    public static function checks(): array
     {
         $out = [];
         $add = static function (bool $ok, string $what, string $detail) use (&$out): void {

@@ -1,6 +1,9 @@
 <?php
 // Copy to config/config.php and edit. Make it readable by the web server's user only, and never
 // commit it or secret.key.
+//
+// Limits, time zone, look, session length and more are in the browser: Settings > Server. They can be
+// set here too, and then the browser can't change them. The wiki page Configuration lists them all.
 return [
     'db' => [
         'dsn'  => 'mysql:host=127.0.0.1;port=3306;dbname=laf;charset=utf8mb4',
@@ -34,25 +37,6 @@ return [
         // 'Mixed' => ['paths' => ['/srv/mp3', '/srv/more-mp3'], 'library_id' => 'my-mixed', 'local' => true, 'kind' => 'extra'],
     ],
 
-    // Top-level folders that hold albums by many artists rather than one artist. Albums in them
-    // are by 'Various Artists' unless their tags say otherwise.
-    'collection_folders' => ['Compilations', 'Soundtracks'],
-
-    // Where you reach each library from your own computer, so that Library health can show the
-    // folder to fix. Display only.
-    'library_share_paths' => [
-        // 'Music' => '\\\\nas\\music',
-    ],
-
-    // Songs one person can fetch per hour before being refused (0 = no limit). Normal listening
-    // is about 15 an hour. Downloads are for apps that keep songs offline, so they come in bursts.
-    'limits' => ['tracks_per_hour' => 300, 'downloads_per_hour' => 1500],
-
-    'scan' => [
-        'min_top_level_ratio' => 0.90,  // refuse a library with fewer top-level folders than this share of the last scan's
-        'preflight_timeout_s' => 60,    // give up on a library that doesn't answer
-    ],
-
     // Where Lossless and Found keeps covers and its scan lock. Writable, and never inside a library.
     'var_dir' => __DIR__ . '/../var',
 
@@ -62,10 +46,6 @@ return [
 
     'ffmpeg' => '/usr/bin/ffmpeg',   // FreeBSD: /usr/local/bin/ffmpeg
 
-    // Sonos S1 speakers can't play every format (24-bit, over 48 kHz, DSD, DTS, Opus and others).
-    // Those songs are converted to 'flac' (16-bit, 44.1 or 48 kHz, lossless) or 'mp3' (320k).
-    'sonos' => ['transcode' => 'flac'],
-
     // The address people use. https here turns on secure cookies and HSTS.
     'base_url' => 'https://music.example.com',
 
@@ -73,11 +53,6 @@ return [
     'accel' => [
         'media_prefix'  => '/_media/',   // + <library name>/<path>
         'covers_prefix' => '/_covers/',  // + <sha1>/<size>.jpg
-    ],
-
-    'sessions' => [
-        'lifetime_days' => 90,               // since the last visit
-        'sensitive_recheck_minutes' => 15,   // ask for the password again before security changes
     ],
 
     // HTTPS only (HSTS), for this host. To cover its subdomains as well, and only if every one of
@@ -89,11 +64,4 @@ return [
     // address, and one person's wrong passwords lock everyone out. List only your own proxies:
     // whoever is listed can claim any address. The proxy must send X-Forwarded-For.
     'trusted_proxies' => [],
-
-    // Look for people who haven't chosen one, and for the login and share pages:
-    // classic, marigold, shelf or sleeve. Without this line it is classic.
-    'default_look' => 'shelf',
-
-    // https://www.php.net/manual/en/timezones.php
-    'timezone' => 'UTC',
 ];

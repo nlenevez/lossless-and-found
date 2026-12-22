@@ -75,6 +75,10 @@ EOF
 
 ## The server
 
+### A setting in Settings > Server can't be changed
+
+Either you haven't confirmed it's you yet, or the value is in `config.php`, which wins. Take the line out of the file and reload PHP.
+
 ### A change to config.php does nothing
 
 Reload PHP: `sudo systemctl reload php8.5-fpm`. Changes to libraries also need `migrate.php`. See [After a change](Configuration#after-a-change).

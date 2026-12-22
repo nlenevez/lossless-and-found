@@ -47,8 +47,8 @@ Limits stop a stolen password from being used to copy your whole library. Normal
 
 | Limit | Per person | Change it |
 |---|---|---|
-| Songs streamed | 300 different songs an hour | `limits.tracks_per_hour` in [`config.php`](Configuration#optional-settings) |
-| Songs downloaded | 1,500 an hour | `limits.downloads_per_hour` |
+| Songs streamed | 300 different songs an hour | [**Settings > Server**](Configuration#in-the-browser) |
+| Songs downloaded | 1,500 an hour | [**Settings > Server**](Configuration#in-the-browser) |
 | Data streamed | 20 GB a day | Can't be changed in the settings yet |
 | Songs being converted at the same time | 3 | Fixed |
 
