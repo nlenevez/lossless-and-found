@@ -38,8 +38,8 @@ See [Music that doesn't appear](Scanning#music-that-doesnt-appear).
 
 ### Songs are listed but won't play
 
-- **None of them play.** The library's `/_media/…/` line in `nginx.conf` is missing or wrong. The name must match `config.php` exactly, capitals included, and `alias` must end with a slash. `/var/log/nginx/error.log` shows the file nginx looked for.
-- **None in one library play.** Its folder may be missing from `open_basedir`. See [Add a library](Music-libraries#add-a-library).
+- **None of them play.** The `/_files/…/` line in `nginx.conf` for your music folder is missing or wrong. The path must match `media_roots` in `config.php` exactly, capitals included, and `alias` must end with a slash. `/var/log/nginx/error.log` shows the file nginx looked for.
+- **None in one library play.** Its folder may be missing from `open_basedir`. See [Music folders](Music-libraries#music-folders).
 - **Songs in one format don't play.** Formats such as Apple Lossless and WMA are converted by ffmpeg while you listen. Check that `ffmpeg` in `config.php` points to it: `which ffmpeg` shows where it is.
 - **One song doesn't play.** Look for it under "Unreadable files" in [Library health](Library-health).
 
@@ -81,7 +81,7 @@ Either you haven't confirmed it's you yet, or the value is in `config.php`, whic
 
 ### A change to config.php does nothing
 
-Reload PHP: `sudo systemctl reload php8.5-fpm`. Changes to libraries also need `migrate.php`. See [After a change](Configuration#after-a-change).
+Reload PHP: `sudo systemctl reload php8.5-fpm`. Changes to `media_roots` also need `migrate.php`. See [After a change](Configuration#after-a-change).
 
 ### 502 Bad Gateway
 

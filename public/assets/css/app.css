@@ -151,3 +151,6 @@ input.sharelink { width: 100%; min-width: 16rem; font-size: .8rem; }
 .server .note { display: block; margin-top: .25rem; color: var(--muted); font-size: .85rem; }
 .server .row { display: flex; align-items: center; gap: .9rem; flex-wrap: wrap; }
 .server :disabled { opacity: .6; cursor: default; }
+.libs li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; } .libs .note { display: inline; margin-left: .4rem; } .libs .path { display: block; color: var(--muted); font-size: .9rem; overflow-wrap: anywhere; }
+.libs .row { flex: none; flex-wrap: nowrap; } .libs .hidden-lib strong, .libs .hidden-lib .path { opacity: .6; }
+.server .stack label.check { display: flex; } .server .stack label.check input { width: auto; margin: 0; }

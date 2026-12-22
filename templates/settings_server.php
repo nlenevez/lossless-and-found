@@ -54,5 +54,5 @@ require __DIR__ . '/_settings_nav.php';
     <?php endforeach; ?>
     <button<?= $recent ? '' : ' disabled' ?>>Save</button>
   </form>
-  <p class="hint">Libraries, the server's address, trusted proxies, the database and ffmpeg are set in the config file on the server.</p>
+  <p class="hint">The server's address, trusted proxies, the database and ffmpeg are set in the config file on the server.</p>
 </div>

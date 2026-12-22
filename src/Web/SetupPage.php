@@ -40,7 +40,7 @@ final class SetupPage
 
     public static function show(): Response
     {
-        return self::needed() ? self::askCode((string) ($_GET['code'] ?? '')) : Response::redirect('/login');
+        return self::needed() ? self::askCode(self::text($_GET, 'code')) : Response::redirect('/login');
     }
 
     public static function submit(): Response
@@ -49,19 +49,19 @@ final class SetupPage
             return Response::redirect('/login');
         }
         $plain = static fn (string $c): string => preg_replace('/[^A-Z0-9]/', '', strtoupper($c));
-        if (!hash_equals($plain(self::code()), $plain((string) ($_POST['code'] ?? '')))) {
+        if (!hash_equals($plain(self::code()), $plain(self::text($_POST, 'code')))) {
             Audit::log('setup_failed');
             return self::askCode('', "That isn't the setup code.", 401);
         }
-        $username = trim((string) ($_POST['username'] ?? ''));
+        $username = trim(self::text($_POST, 'username'));
         if (!isset($_POST['username'])) {
             return self::form($username);
         }
-        $password = (string) ($_POST['password'] ?? '');
+        $password = self::text($_POST, 'password');
         if (self::insecure()) {
             return self::form($username, null, 409);   // the check on the page says what to do
         }
-        if ($password !== (string) ($_POST['again'] ?? '')) {
+        if ($password !== self::text($_POST, 'again')) {
             return self::form($username, 'The passwords differ.', 422);
         }
         // One at a time, so that two people submitting at once can't both become the first admin.
@@ -87,11 +87,19 @@ final class SetupPage
         return Response::redirect('/settings/security');   // an admin can do nothing else until it's on
     }
 
+    private static function text(array $from, string $field): string
+    {
+        return is_string($from[$field] ?? null) ? $from[$field] : '';
+    }
+
     /** How far the first scan has got, or null once one has finished. */
-    public static function firstScan(): ?string
+    public static function firstScan(bool $admin): ?string
     {
         if (Db::value("SELECT 1 FROM scan_run WHERE outcome = 'ok' LIMIT 1")) {
             return null;
+        }
+        if (!$admin) {
+            return 'Music is still being added.';
         }
         $songs = (int) Db::value('SELECT COUNT(*) FROM track');
         return $songs === 0 && !Db::value('SELECT 1 FROM scan_run LIMIT 1')
@@ -125,7 +133,7 @@ final class SetupPage
         };
         $folders = Db::all('SELECT * FROM music_folder WHERE enabled = 1 ORDER BY sort_order');
         if (!$folders) {
-            $add(false, 'Music', "No libraries. Add yours to music_folders in config.php and run bin/migrate.php.");
+            $add(false, 'Music', "No libraries yet. Add yours in Settings > Libraries once you have an account.");
         }
         foreach ($folders as $mf) {
             $r = Preflight::check($mf);

@@ -117,8 +117,9 @@ final class ServerPage
             return $k === 'scan.min_top_level_ratio' ? round((100 - $n) / 100, 2) : $n;
         }
         if ($k === 'library_share_paths') {
-            $out = [];
+            $out = (array) Config::get($k);   // hidden libraries aren't on the form
             foreach (self::mainLibraries() as $id => $name) {
+                unset($out[$name]);
                 $p = trim((string) (((array) $v)[$id] ?? ''));
                 if (mb_strlen($p) > 500 || preg_match('/[\x00-\x1f]/', $p)) {
                     $errors[] = "Network path of $name: too long, or not a path.";

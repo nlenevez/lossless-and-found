@@ -55,47 +55,79 @@ final class Libraries
      */
     public static function folderRoot(int $mfId): string
     {
-        $lib = self::ofFolder($mfId);
-        if ($lib === null) {
-            throw new \RuntimeException("music folder $mfId is not enabled");
-        }
-        $base = 'lib/' . $lib['slug'] . '/folders';
-        if (count($lib['mf_ids']) === 1) {
-            return $base;
-        }
-        $taken = [];
-        foreach ($lib['mf_ids'] as $id) {
-            $slug = Slug::unique(Slug::make(basename((string) Db::value('SELECT path FROM music_folder WHERE id = ?', [$id]))), $taken, false);
-            $taken[$slug] = true;
-            if ($id === $mfId) {
-                return "$base/$slug";
-            }
-        }
-        return $base;
+        return self::folderRoots()[$mfId] ?? throw new \RuntimeException("music folder $mfId is not in an additional library");
     }
 
-    /** Re-point folder URLs of additional libraries whose tree root moved (idempotent; bin/migrate.php). */
+    /** folderRoot() of every folder of the additional libraries. Hidden ones have addresses too, away from the visible. @return array<int, string> */
+    private static function folderRoots(): array
+    {
+        $groups = [];
+        foreach (Db::all("SELECT id, name, slug, path, library, enabled FROM music_folder WHERE kind = 'extra' ORDER BY sort_order, id") as $r) {
+            $groups[$r['enabled'] . mb_strtolower((string) ($r['library'] ?? $r['name']))][] = $r;
+        }
+        $out = [];
+        foreach ($groups as $g) {
+            $base = "lib/{$g[0]['slug']}/folders";
+            $taken = [];
+            foreach ($g as $r) {
+                $slug = Slug::unique(Slug::make(basename((string) $r['path'])), $taken, false);
+                $taken[$slug] = true;
+                $out[(int) $r['id']] = count($g) === 1 ? $base : "$base/$slug";
+            }
+        }
+        return $out;
+    }
+
+    /**
+     * Put right the folder addresses of additional libraries after one was changed (idempotent;
+     * also run by bin/migrate.php). Returns how many music folders had wrong ones.
+     */
     public static function fixFolderUrls(): int
     {
         self::$all = null;
+        $wrong = [];
         $n = 0;
-        foreach (self::all() as $lib) {
-            if ($lib['kind'] !== 'extra') {
-                continue;
+        foreach (self::folderRoots() as $mfId => $root) {
+            $url = [];
+            $before = count($wrong);
+            $kids = [];
+            foreach (Db::all('SELECT id, parent_id, slug, url_path FROM folder WHERE music_folder_id = ?', [$mfId]) as $f) {
+                $kids[(int) $f['parent_id']][] = $f;
             }
-            foreach ($lib['mf_ids'] as $mfId) {
-                $old = Db::value('SELECT url_path FROM folder WHERE music_folder_id = ? AND parent_id IS NULL', [$mfId]);
-                $new = self::folderRoot($mfId);
-                if ($old !== null && $old !== $new) {
-                    // MySQL applies SET left to right: url_hash below already sees the new url_path.
-                    Db::run('UPDATE folder SET url_path = CONCAT(?, SUBSTRING(url_path, ?)), url_hash = UNHEX(SHA1(url_path)) WHERE music_folder_id = ?',
-                        [$new, strlen((string) $old) + 1, $mfId]);
-                    $n++;
+            for ($todo = [0]; $todo;) {
+                $parent = array_pop($todo);
+                foreach ($kids[$parent] ?? [] as $f) {
+                    $id = (int) $f['id'];
+                    $url[$id] = $parent === 0 ? $root : "{$url[$parent]}/{$f['slug']}";
+                    if ($url[$id] !== $f['url_path']) {
+                        $wrong[$id] = $url[$id];
+                    }
+                    $todo[] = $id;
                 }
-                Db::run('UPDATE folder SET url_hash = UNHEX(SHA1(url_path)) WHERE music_folder_id = ? AND url_hash <> UNHEX(SHA1(url_path))', [$mfId]);
             }
+            $n += count($wrong) > $before ? 1 : 0;
+        }
+        if ($wrong) {
+            // First out of each other's way, as two folders may be trading addresses.
+            $fix = static function () use ($wrong): void {
+                foreach (array_chunk(array_keys($wrong), 1000) as $ids) {
+                    Db::run("UPDATE folder SET url_hash = UNHEX(SHA1(CONCAT('moving:', id))) WHERE id IN (" . implode(',', $ids) . ')');
+                }
+                foreach ($wrong as $id => $u) {
+                    Db::run('UPDATE folder SET url_path = ?, url_hash = ? WHERE id = ?', [$u, sha1($u, true), $id]);
+                }
+            };
+            Db::pdo()->inTransaction() ? $fix() : Db::tx($fix);
         }
         return $n;
+    }
+
+    /** A folder taken out of a library that is still in use is a hidden library of its own. */
+    public static function detachRemoved(): void
+    {
+        foreach (array_column(Db::all('SELECT DISTINCT library FROM music_folder WHERE enabled = 1 AND library IS NOT NULL'), 'library') as $l) {
+            Db::run('UPDATE music_folder SET library = NULL WHERE enabled = 0 AND library = ?', [$l]);
+        }
     }
 
     /** Every music folder id of the given libraries (by library id). */

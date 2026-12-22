@@ -56,13 +56,15 @@ Run `docker compose up -d` after any change to `.env`.
 
 ## More libraries
 
-In `compose.yaml`, copy the commented line under `volumes`, with your folder and a name:
+Folders inside your music folder can be libraries of their own: add them in [**Settings > Libraries**](Music-libraries#add-a-library).
+
+For music somewhere else, in `compose.yaml`, copy the commented line under `volumes`, with your folder and a name:
 
 ```yaml
       - { type: bind, source: /srv/singles, target: /libraries/Singles, read_only: true, bind: { create_host_path: false } }
 ```
 
-Run `docker compose up -d`, then choose who may use it in **Settings > Users**. The name can have letters, digits, spaces, `-` and `_`.
+Run `docker compose up -d`, then choose who may use it in **Settings > Users**. To stop using it, hide it in **Settings > Libraries** before you take the line out. The name can have letters, digits, spaces, `-` and `_`.
 
 ## Update
 

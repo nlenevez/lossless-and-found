@@ -68,7 +68,7 @@ final class Page
         // Admins see a scan problem where they will notice it, not only on the audit page.
         if (($s['role'] ?? '') === 'admin' && $nav === 'home' && AuditPage::scanProblem() !== null) {
             $main = '<p class="notice" role="alert"><a href="/settings/audit/problems">Scanning has a problem</a>, so new music may be missing.</p>' . $main;
-        } elseif ($nav === 'home' && ($first = SetupPage::firstScan()) !== null) {
+        } elseif ($nav === 'home' && ($first = SetupPage::firstScan(($s['role'] ?? '') === 'admin')) !== null) {
             $main = '<p class="notice calm" role="status">' . \Laf\Http\e($first) . ' <a href="/">Refresh</a></p>' . $main;
         }
         $fullTitle = $title === '' ? 'Lossless and Found' : "$title · Lossless and Found";
@@ -102,7 +102,7 @@ final class Page
             return View::render($template, $vars, $status);
         }
         $titles = ['settings_personal' => 'Personal', 'settings_devices' => 'Devices', 'settings_password' => 'Password',
-            'settings_shares' => 'Shares', 'settings_security' => 'Two-factor', 'settings_users' => 'Users', 'settings_health' => 'Library health', 'settings_audit' => 'Audit', 'settings_server' => 'Server'];
+            'settings_shares' => 'Shares', 'settings_security' => 'Two-factor', 'settings_users' => 'Users', 'settings_health' => 'Library health', 'settings_audit' => 'Audit', 'settings_server' => 'Server', 'settings_libraries' => 'Libraries', 'settings_library' => 'Libraries'];
         return self::render($template, $vars + ['inShell' => true], 'Settings: ' . ($titles[$template] ?? ''), 'settings', $status);
     }
 

@@ -7,23 +7,32 @@ use Laf\Config;
 require '/app/vendor/autoload.php';
 
 $media = '';
-foreach ((array) Config::get('music_folders', []) as $name => $mf) {
-    foreach (array_values((array) ($mf['paths'] ?? $mf['path'])) as $i => $path) {
-        $n = $i === 0 ? $name : $name . '-' . ($i + 1);
-        if (preg_match('/["\\\\$\n]/', $n . $path)) {
-            fwrite(STDERR, "library $n: its name or path has a character nginx can't take\n");
-            exit(1);
-        }
-        $media .= "location \"/_media/$n/\" { internal; alias \"" . rtrim($path, '/') . "/\"; }\n";
+$add = static function (string $url, string $path) use (&$media): void {
+    if (preg_match('/["\\\\$\n]/', $url . $path)) {
+        fwrite(STDERR, "$path: its name or path has a character nginx can't take\n");
+        exit(1);
     }
-    // Docker won't start without the folder, so the marker only needs to exist. The scan still
-    // stops if a library that had music is suddenly empty.
-    $marker = (string) ($mf['marker'] ?? '');
+    $media .= "location \"$url/\" { internal; alias \"" . rtrim($path, '/') . "/\"; }\n";
+};
+// Docker won't start without the folder, so the marker only needs to exist. The scan still
+// stops if a library that had music is suddenly empty.
+$mark = static function (array $r): void {
+    $marker = (string) ($r['marker'] ?? '');
     if (str_starts_with($marker, '/data/markers/') && !is_file($marker)) {
         @mkdir('/data/markers');
-        file_put_contents($marker, $mf['library_id'] . "\n");
+        file_put_contents($marker, $r['library_id'] . "\n");
     }
-    echo "library: $name\n";
+};
+foreach (Laf\LibraryAdmin::roots() as $path => $r) {
+    $add("/_files$path", $path);
+    $mark($r);
+    echo "music in $path\n";
+}
+foreach ((array) Config::get('music_folders', []) as $name => $mf) {   // only if /data/config.php has them
+    foreach (array_values((array) ($mf['paths'] ?? $mf['path'])) as $i => $path) {
+        $add('/_media/' . ($i === 0 ? $name : $name . '-' . ($i + 1)), $path);
+    }
+    $mark($mf);
 }
 file_put_contents('/etc/nginx/laf-media.conf', $media);
 

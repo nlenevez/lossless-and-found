@@ -22,7 +22,7 @@ final class AuditPage
             'admin_disabled_off', 'admin_can_download_on', 'admin_can_download_off', 'admin_can_share_on', 'admin_can_share_off']],
         'music' => ['Music', ['download', 'cap_hit', 'scrape_throttled', 'playlist_created', 'playlist_deleted', 'share_created', 'share_revoked', 'health_ignored', 'health_unignored',
             'scan_alert', 'scan_requested', 'player_error']],
-        'server' => ['Server', ['server_settings']],
+        'server' => ['Server', ['server_settings', 'library_added', 'library_changed', 'library_hidden', 'library_shown']],
     ];
 
     /** Second copies, kept for syslog: 'login' and 'password_changed' record the same moment. */
@@ -164,6 +164,10 @@ final class AuditPage
             'health_ignored' => 'Ignored a health issue' . (isset($n['issue'][(int) ($d['issue'] ?? 0)]) ? ' in ' . $name('issue', $d['issue']) : ''),
             'health_unignored' => 'Stopped ignoring a health issue' . (isset($n['issue'][(int) ($d['issue'] ?? 0)]) ? ' in ' . $name('issue', $d['issue']) : ''),
             'scan_requested' => 'Asked for a scan',
+            'library_added' => "Added the library \u{201C}" . ($d['name'] ?? '') . "\u{201D}: " . ($d['folder'] ?? '') . (!empty($d['everyone']) ? ', for everyone' : ''),
+            'library_changed' => "Changed the library \u{201C}" . ($d['name'] ?? '') . "\u{201D}" . (isset($d['renamed']) ? ", now \u{201C}{$d['renamed']}\u{201D}" : '') . ': ' . implode(', ', (array) ($d['folders'] ?? [])),
+            'library_hidden' => "Hid the library \u{201C}" . ($d['name'] ?? '') . "\u{201D}",
+            'library_shown' => "Showed the library \u{201C}" . ($d['name'] ?? '') . "\u{201D} again",
             'server_settings' => ServerPage::describe((array) ($d['changed'] ?? [])),
             'player_error' => 'Player problem: ' . ($d['error'] ?? 'unknown') . (isset($d['track']) ? ' (track ' . $name('track', $d['track']) . ')' : ''),
             default => isset($d['body'])   // alerts are written as sentences already

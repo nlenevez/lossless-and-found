@@ -37,7 +37,7 @@ For scripts: the exit code is 0 when all is well, 1 for an error, and 2 when a [
 sudo -u www-data php bin/migrate.php
 ```
 
-Run it after changing `music_folders` in `config.php`, and after every [update](Backups-and-upgrades#update-lossless-and-found). It is safe to run at any time. Let it finish: don't pipe it into something like `head`, which can cut it off half-way.
+Run it after changing `media_roots` in `config.php`, and after every [update](Backups-and-upgrades#update-lossless-and-found). It is safe to run at any time. Let it finish: don't pipe it into something like `head`, which can cut it off half-way.
 
 ## Add a user
 

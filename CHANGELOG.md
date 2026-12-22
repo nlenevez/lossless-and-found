@@ -10,6 +10,33 @@ Every change gets a new version: the number in `VERSION`, an entry here and a gi
 - `sh dev/check-version.sh` (part of `dev/test-php.sh`) fails if something changed without a new
   version.
 
+## 0.13.1 (2026-12-22)
+
+Fixes from a review of everything since 0.10.0:
+
+- Changing a library's folders could make later scans fail, or leave some folders with a wrong address.
+  Addresses are now worked out afresh each time, and a library can't be changed while a scan is running.
+- Renaming, moving or adding a folder failed with an error page when names or addresses clashed.
+- With only one library, the Users page had no Save button to give someone access.
+- Hiding a library could lose who had access to it, and its network path, if either page was then saved.
+- When one of the `media_roots` is inside another, a library uses the marker file of the inner one.
+- Two folders of a library that overlap, or a link to a folder already in use, are refused.
+- A scan asked for while another is running now follows it, instead of waiting for the hourly one.
+- While the first scan runs, only admins see how many songs it has found.
+- Since 0.12.0, a `config.php` without `collection_folders` means Compilations and Soundtracks, not none.
+  For none, add `'collection_folders' => []` or clear the list in Settings > Server.
+
+## 0.13.0 (2026-12-22)
+
+- **Settings > Libraries,** for admins: add, rename, move, hide and show libraries in the browser. A
+  library can have several folders. Changes need a fresh two-factor code and are on the audit page.
+- A folder is checked before it is saved: it must be there, hold music, and not overlap another library.
+- Renaming or hiding a library keeps its playlists, stars, play counts and web addresses.
+- `config.php` now has `media_roots`, the folders that hold music, with one `/_files/` line each in
+  `nginx.conf`. Libraries listed in `music_folders` keep working as before, but can't be changed in the
+  browser. Music libraries in the wiki shows how to switch.
+- An artist folder called Setup, Sonos or Sidebar no longer clashes with a page of that name.
+
 ## 0.12.0 (2026-12-22)
 
 - **Settings > Server,** for admins: change limits, time zone, how long people stay logged in, the look

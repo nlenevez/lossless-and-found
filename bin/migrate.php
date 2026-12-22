@@ -14,6 +14,17 @@ Config::load();
 $n = Migrator::run(static fn (string $m) => print("$m\n"));
 echo $n === 0 ? "schema up to date\n" : "$n migration(s) applied\n";
 
+// Without 'music_folders' in config.php, libraries are managed in the browser. This only adds the
+// ones a new media root comes with, once.
+if (!\Laf\LibraryAdmin::fixed()) {
+    \Laf\Libraries::detachRemoved();
+    foreach (\Laf\LibraryAdmin::addFirst() as $added) {
+        echo "library added: $added\n";
+    }
+    \Laf\Libraries::fixFolderUrls();
+    exit;
+}
+
 // Sync music_folder rows with config. The first configured folder is the default,
 // served at the URL root (slug ''); others get /<slug>/ prefixes.
 $first = true;
@@ -45,12 +56,13 @@ foreach ((array) Config::get('music_folders', []) as $name => $mf) {
         $order++;
     }
 }
-// Additional libraries: folder-tree URLs follow the library (lib/<library>/folders/...).
-if (($moved = \Laf\Libraries::fixFolderUrls()) > 0) {
-    echo "folder URLs re-pointed for $moved music folder(s)\n";
-}
 // Music folders no longer in config are disabled, never deleted.
 if ($names) {
     $in = implode(',', array_fill(0, count($names), '?'));
     Db::run("UPDATE music_folder SET enabled = 0 WHERE name NOT IN ($in)", $names);
+}
+\Laf\Libraries::detachRemoved();
+// Additional libraries: folder-tree URLs follow the library (lib/<library>/folders/...).
+if (($moved = \Laf\Libraries::fixFolderUrls()) > 0) {
+    echo "folder URLs re-pointed for $moved music folder(s)\n";
 }

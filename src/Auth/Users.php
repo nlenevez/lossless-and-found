@@ -289,7 +289,8 @@ final class Users
         // Library ids in; every music folder of those libraries granted (one library may span several paths).
         $ids = \Laf\Libraries::expand($musicFolderIds);
         Db::tx(static function () use ($userId, $ids): void {
-            Db::run('DELETE FROM user_folder WHERE user_id = ?', [$userId]);
+            // Not those of hidden libraries, which the page doesn't list.
+            Db::run('DELETE uf FROM user_folder uf JOIN music_folder m ON m.id = uf.music_folder_id WHERE uf.user_id = ? AND m.enabled = 1', [$userId]);
             foreach ($ids as $mf) {
                 Db::run('INSERT INTO user_folder (user_id, music_folder_id) VALUES (?, ?)', [$userId, $mf]);
             }

@@ -10,7 +10,7 @@ final class Slug
     public const RESERVED = [
         'home', 'index', 'playing', 'starred', 'playlists', 'playlist', 'search', 'stats',
         'settings', 'login', 'logout', 'rest', 's', 'api', 'assets', 'cover', 'stream',
-        'queue', 'partial', 'healthz', 'lib', 'share', 'shares', 'library', '_media', '_covers', 'favicon.ico', 'robots.txt',
+        'queue', 'partial', 'healthz', 'lib', 'share', 'shares', 'library', '_media', '_files', '_covers', 'setup', 'sonos', 'ws', 'sidebar', 'favicon.ico', 'robots.txt',
     ];
 
     private const ARTICLES = ['the ', 'a ', 'an '];

@@ -20,7 +20,7 @@
           <form method="post" action="/settings/users/<?= $id ?>/libraries" class="libgrant">
             <input type="hidden" name="csrf" value="<?= e($csrf) ?>">
             <?php foreach ($libraries as $l): ?><label class="check"><input type="checkbox" name="lib[]" value="<?= (int) $l['id'] ?>"<?= in_array((int) $l['id'], $grants[$id] ?? [], true) ? ' checked' : '' ?><?= $recent ? '' : ' disabled' ?>> <?= e($l['name']) ?></label><?php endforeach; ?>
-            <?php if (count($libraries) > 1): ?><button class="small"<?= $recent ? '' : ' disabled' ?>>Save</button><?php endif; ?>
+            <?php if ($libraries): ?><button class="small"<?= $recent ? '' : ' disabled' ?>>Save</button><?php endif; ?>
           </form>
         </td>
         <td><?= e($u['last_seen'] ? $u['last_seen'] . ' UTC' : 'never') ?></td>

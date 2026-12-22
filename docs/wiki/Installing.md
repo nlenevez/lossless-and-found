@@ -98,11 +98,11 @@ Change these lines and leave the rest for now:
 |---|---|
 | `'pass'` | The database password from step 3 |
 | `'base_url'` | `'http://music.example.com'` with your own address. Use `http` for now, even if you are going to have HTTPS: it is switched on in step 8 |
-| `'music_folders'` | Nothing, if your music is in `/srv/music` and you used `my-music` in step 4 |
+| `'media_roots'` | Nothing, if your music is in `/srv/music` and you used `my-music` in step 4 |
 
 [Configuration](Configuration) explains every setting.
 
-In `music_folders`, `'local' => true` says the music really is on the server's own disk. Take it out if `/srv/music` is a mounted disk or network share: Lossless and Found will then notice when it isn't mounted.
+In `media_roots`, `'local' => true` says the music really is on the server's own disk. Take it out if `/srv/music` is a mounted disk or network share: Lossless and Found will then notice when it isn't mounted.
 
 Next, make the key that protects app passwords and two-factor secrets, and let only the web server read both files:
 
@@ -120,7 +120,7 @@ Now create the tables:
 sudo -u www-data php bin/migrate.php
 ```
 
-It lists each step and ends with something like `music folder added: Music => /srv/music (main)`.
+It lists each step and ends with `library added: Music => /srv/music`.
 
 ## 6. Set up PHP and nginx
 
@@ -135,7 +135,7 @@ sudo cp deploy/example/nginx.conf /etc/nginx/nginx.conf
 sudo sed -i 's/music\.example\.com/music.example.com/' /etc/nginx/nginx.conf
 ```
 
-That last line is where your own address goes: put it in the second half. If your music is somewhere other than `/srv/music`, also change it in both files: the `/_media/Music/` line in `nginx.conf` and `open_basedir` in `laf.conf`.
+That last line is where your own address goes: put it in the second half. If your music is somewhere other than `/srv/music`, also change it in both files: both paths in the `/_files/srv/music/` line in `nginx.conf` and `open_basedir` in `laf.conf`.
 
 Lossless and Found only needs ImageMagick for cover art. This limits it to picture formats:
 

@@ -11,30 +11,22 @@ return [
         'pass' => 'REPLACE_ME',
     ],
 
-    // Your music: name => where it is. After any change here, run: php bin/migrate.php
+    // The folders on this server that hold music: path => how to tell it is there. Admins add
+    // libraries inside them in Settings > Libraries. Each needs a /_files/ line in nginx.conf and a
+    // place in PHP's open_basedir. After a change here, run: php bin/migrate.php
     //
-    // Lossless and Found never writes to these folders, so mount them read-only if you can. Each library
-    // needs one small file that proves it is really there, so that a missing disk is never taken
-    // for an empty library:
+    // Lossless and Found never writes to these folders, so mount them read-only if you can. Each
+    // needs one small file that proves it is really there, so that a missing disk is never taken for
+    // an empty library:
     //   echo my-music > /srv/music/.laf-library
     // 'library_id' must be the same text. Scans stop if the file is missing or different.
     //
-    //   'local'  => true    the music is on the server's own disk, not a mount or a second disk.
-    //                       Without it the scan takes it for a mount that is missing.
-    //   'marker' => '...'   the path of that file, when it isn't directly inside 'path'.
-    'music_folders' => [
-        // The first library is the main one: folders laid out as Artist/Album/tracks. It is what
-        // Subsonic apps and Sonos see.
-        'Music' => ['path' => '/srv/music', 'library_id' => 'my-music', 'local' => true],
-
-        // More libraries, in any layout: 'kind' => 'extra' builds the index from tags instead of
-        // folders. They appear in the web player only, for the people you allow in
-        // Settings > Users. Each needs its own /_media/<name>/ block in nginx.conf.
-        // 'Singles' => ['path' => '/srv/singles', 'library_id' => 'my-singles', 'local' => true, 'kind' => 'extra'],
-
-        // One library over several folders: 'paths'. In nginx.conf they are /_media/Mixed/,
-        // /_media/Mixed-2/ and so on.
-        // 'Mixed' => ['paths' => ['/srv/mp3', '/srv/more-mp3'], 'library_id' => 'my-mixed', 'local' => true, 'kind' => 'extra'],
+    //   'local'   => true    the music is on the server's own disk, not a mount or a second disk.
+    //                        Without it the scan takes it for a mount that is missing.
+    //   'marker'  => '...'   the path of that file, when it isn't directly inside the folder.
+    //   'library' => '...'   make the whole folder a library with this name, the first time only.
+    'media_roots' => [
+        '/srv/music' => ['library_id' => 'my-music', 'local' => true, 'library' => 'Music'],
     ],
 
     // Where Lossless and Found keeps covers and its scan lock. Writable, and never inside a library.
@@ -51,7 +43,7 @@ return [
 
     // Internal nginx locations. They must match nginx.conf.
     'accel' => [
-        'media_prefix'  => '/_media/',   // + <library name>/<path>
+        'files_prefix'  => '/_files/',   // + <full path of the song>
         'covers_prefix' => '/_covers/',  // + <sha1>/<size>.jpg
     ],
 

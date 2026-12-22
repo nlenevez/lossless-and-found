@@ -1,6 +1,6 @@
 # Music libraries
 
-A library is a folder of music Lossless and Found reads. You can have one or several. They are listed under `music_folders` in `config/config.php`.
+A library is a folder of music Lossless and Found reads. You can have one or several. An admin manages them in **Settings > Libraries**.
 
 Lossless and Found never changes, moves or deletes anything in a library.
 
@@ -13,7 +13,6 @@ Lossless and Found never changes, moves or deletes anything in a library.
 | Where it plays | Web player, Subsonic apps and Sonos | Web player only |
 | Who can hear it | New users get it automatically | Only people you tick on the [Users page](Users-and-permissions), admins included |
 | [Library health](Library-health) | Checked | Not checked |
-| In `config.php` | The default | `'kind' => 'extra'` |
 
 An additional library suits loose singles, demos, DJ mixes or an old collection you haven't sorted.
 
@@ -45,73 +44,87 @@ The first library in the list is the one people see on Home.
 
 Hidden files are ignored, and so are a NAS's own `@eaDir`, `#recycle` and `#snapshot` folders.
 
-## The marker file
-
-Each library needs a small file named `.laf-library`, holding the same text as `library_id` in `config.php`. If it is missing or different, the scan stops.
-
-This protects you when a disk fails to mount. Without it, an empty folder would look as if all your music had gone.
-
-If you can't put a file in the music folder, keep it somewhere else on the same disk or share and give its full path as `marker`.
-
 ## Add a library
 
-This adds an additional library called **Singles**, in `/srv/singles`.
+![Settings, Libraries: the list, and the form to add one](images/libraries.png)
 
-1. Make the marker file, and check that the web server can read the folder:
+1. Put the music in a folder inside one of your [music folders](#music-folders), such as `/srv/music/Singles`. No two libraries can overlap, so if your main library is the whole of `/srv/music`, move its artists into a folder of their own first and change its folder under **Edit**.
+2. In **Settings > Libraries**, give the new library a name and choose its folder and how it is arranged.
+3. Choose **Add library**. The first scan starts within a minute.
+4. In **Settings > Users**, tick it for everyone who should have it, unless you let everyone use it when you added it.
+
+Lossless and Found checks the folder before it saves: it has to be there, hold music and not be part of another library.
+
+An additional library can have several folders. Choose **Edit** and add another.
+
+## Change or hide a library
+
+- **Rename it:** its web addresses stay the same.
+- **Moved the music?** Change its folder. Stars, playlists and play counts are kept as long as the folders inside it are the same.
+- **Don't want it any more?** Hide it. Nothing is deleted, so showing it again brings everything back. The first library can't be hidden, because Home and the apps use it.
+
+Libraries can't be changed or hidden while a scan is running. Try again when it has finished.
+
+## Music folders
+
+`media_roots` in `config/config.php` lists the folders on the server that hold music. Admins can only use folders inside them, so nobody can reach the rest of the server from the browser. With Docker they are `/music` and each folder in `/libraries`: see [More libraries](Docker#more-libraries).
+
+To add one, for example a second disk at `/mnt/disk2`:
+
+1. Make its [marker file](#the-marker-file), and check that the web server can read the folder:
 
    ```sh
-   echo my-singles | sudo tee /srv/singles/.laf-library
-   sudo -u www-data ls /srv/singles
+   echo disk2 | sudo tee /mnt/disk2/.laf-library
+   sudo -u www-data ls /mnt/disk2
    ```
 
-2. Add it to `music_folders` in `/var/www/laf/config/config.php`, below the first one:
+2. Add it to `media_roots`:
 
    ```php
-   'Singles' => ['path' => '/srv/singles', 'library_id' => 'my-singles', 'local' => true, 'kind' => 'extra'],
+   '/mnt/disk2' => ['library_id' => 'disk2'],
    ```
 
-   Leave out `'local' => true` if the folder is a mounted disk or network share. Leave out `'kind' => 'extra'` if it is a second main library.
+   Add `'local' => true` if it is an ordinary folder on the server's system disk, not a mounted disk or share.
 
-3. Let nginx send its files. In `/etc/nginx/nginx.conf`, below the `/_media/Music/` line, add one with the same name as in `config.php`:
+3. Let nginx send its files. In `/etc/nginx/nginx.conf`, below the `/_files/srv/music/` line, add one with the same path twice:
 
    ```nginx
-   location /_media/Singles/ { internal; alias /srv/singles/; }
+   location /_files/mnt/disk2/ { internal; alias /mnt/disk2/; }
    ```
 
    Keep both slashes at the end, and don't leave out `internal`: it is what stops people fetching files without logging in.
 
-4. Let PHP read it. In `/etc/php/8.5/fpm/pool.d/laf.conf`, add the folder to `open_basedir`:
+4. Let PHP read it. In `/etc/php/8.5/fpm/pool.d/laf.conf`, add it to `open_basedir`:
 
    ```ini
-   php_admin_value[open_basedir] = /var/www/laf:/srv/music:/srv/singles:/tmp
+   php_admin_value[open_basedir] = /var/www/laf:/srv/music:/mnt/disk2:/tmp
    ```
 
-5. Apply it all, then scan:
+5. Apply it all:
 
    ```sh
    cd /var/www/laf
    sudo -u www-data php bin/migrate.php
    sudo nginx -t
    sudo systemctl restart php8.5-fpm nginx
-   sudo -u www-data php bin/scan.php
    ```
 
-   `migrate.php` should say `music folder added: Singles => /srv/singles`.
+If songs are listed but won't play, check steps 3 and 4.
 
-6. In **Settings > Users**, tick the library for everyone who should have it, yourself included, and choose **Save**.
+## The marker file
 
-If the songs are listed but won't play, check steps 3 and 4.
+Each music folder needs a small file named `.laf-library`, holding the same text as its `library_id` in `config.php`. If it is missing or different, the scan stops.
 
-### One library over several folders
+This protects you when a disk fails to mount. Without it, an empty folder would look as if all your music had gone.
 
-```php
-'Mixed' => ['paths' => ['/srv/mp3', '/srv/more-mp3'], 'library_id' => 'my-mixed', 'local' => true, 'kind' => 'extra'],
-```
+If you can't put a file there, keep it somewhere else on the same disk or share and give its full path as `marker`.
 
-Every folder needs its own marker file with the same text, a place in `open_basedir`, and its own nginx line. The first is `/_media/Mixed/`, the second `/_media/Mixed-2/`, and so on.
+## If your libraries are in config.php
 
-## Move or remove a library
+Before 0.13.0, libraries were listed in `config.php` under `music_folders`. That still works, but then they can't be changed in the browser. To switch:
 
-**Moved the music?** Change `path` in `config.php`, the `alias` in `nginx.conf` and `open_basedir`, then repeat step 5. As long as the library's name and the folders inside it stay the same, stars, playlists and play counts are kept.
+1. Add `media_roots` with the folders your libraries are in, and an nginx line for each, as [above](#music-folders). Use the `library_id`, `local` and `marker` your libraries have now.
+2. Take `music_folders` out of `config.php`.
+3. Run `php bin/migrate.php`, check nginx with `nginx -t`, and restart PHP and nginx.
 
-**Don't want it any more?** Take it out of `config.php` and run `migrate.php`. It disappears from Lossless and Found but nothing is deleted, so putting it back brings everything back.
+Your libraries stay as they are, with their stars, playlists and play counts. The old `/_media/` lines in `nginx.conf` can go once everything plays.

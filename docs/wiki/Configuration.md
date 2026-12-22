@@ -1,6 +1,6 @@
 # Configuration
 
-Most settings are in the browser, in [**Settings > Server**](#in-the-browser). The ones that say where things are on the server stay in a file, [`config/config.php`](#in-configphp).
+Most settings are in the browser, in [**Settings > Server**](#in-the-browser) and [**Settings > Libraries**](Music-libraries). The ones that say where things are on the server stay in a file, [`config/config.php`](#in-configphp).
 
 ## In the browser
 
@@ -39,7 +39,7 @@ sudo php -l /var/www/laf/config/config.php
 | You changed | Do this |
 |---|---|
 | Anything | `sudo systemctl reload php8.5-fpm` |
-| `music_folders` | Also run `sudo -u www-data php bin/migrate.php`, then scan. Until you do, Lossless and Found keeps using the old libraries |
+| `media_roots` or `music_folders` | Also run `sudo -u www-data php bin/migrate.php` |
 | `collection_folders`, if you set it here | Also run `sudo -u www-data php bin/scan.php --rederive` |
 
 Run the `php bin/…` commands from `/var/www/laf`.
@@ -49,23 +49,23 @@ Run the `php bin/…` commands from `/var/www/laf`.
 | Setting | What it is |
 |---|---|
 | `db` | How to reach MySQL: `dsn` (server, port and database name), `user` and `pass` |
-| `music_folders` | Your libraries. See [below](#libraries) |
+| `media_roots` | The folders on the server that hold music. See [below](#music-folders) |
 | `base_url` | The address people use, such as `https://music.example.com`. Starting with `https` also makes the login cookie HTTPS-only and turns on HSTS, which tells browsers never to use plain `http` for this address |
 | `secret_key_file` | The key that protects app passwords and two-factor secrets. Default `config/secret.key`. [Back it up](Backups-and-upgrades) |
 | `var_dir` | Where Lossless and Found keeps covers and its scan lock. PHP must be able to write here. Never put it inside a library |
 
-## Libraries
+## Music folders
 
-`music_folders` is a list of names, each with where the music is. [Music libraries](Music-libraries) shows how to add one.
+`media_roots` lists folders, each with how to tell that it is really there. Admins then make [libraries](Music-libraries) inside them in the browser. [Music libraries](Music-libraries#music-folders) shows how to add one.
 
-| Inside a library | What it is |
+| For each folder | What it is |
 |---|---|
-| `path` | The folder |
-| `paths` | Several folders that make up one library, instead of `path`: `['/srv/mp3', '/srv/more-mp3']` |
 | `library_id` | The text inside the [marker file](Music-libraries#the-marker-file) |
 | `local` | `true` if the music is on the same disk as the server's system. Leave it out for a mounted disk or share |
-| `marker` | The full path of the marker file, if it isn't directly inside `path` |
-| `kind` | `'extra'` for an [additional library](Music-libraries#main-and-additional-libraries). Leave it out for a main one |
+| `marker` | The full path of the marker file, if it isn't directly inside the folder |
+| `library` | Makes the whole folder a library with this name, the first time only. Add `'kind' => 'extra'` for an [additional](Music-libraries#main-and-additional-libraries) one |
+
+Older setups may have `music_folders` instead, which lists the libraries themselves. It still works, and [can be switched](Music-libraries#if-your-libraries-are-in-configphp).
 
 ## Optional settings
 
@@ -75,7 +75,7 @@ Run the `php bin/…` commands from `/var/www/laf`.
 | `ffmpeg` | `/usr/bin/ffmpeg` | Where ffmpeg is. On FreeBSD, `/usr/local/bin/ffmpeg` |
 | `scan.preflight_timeout_s` | `60` | How many seconds to wait for a library that doesn't answer |
 | `hsts` | `max-age=31536000` | The HSTS header sent when `base_url` is `https`. Use `'max-age=31536000; includeSubDomains'` only if every subdomain has HTTPS. `''` turns it off |
-| `accel` | `/_media/` and `/_covers/` | Internal nginx locations. Only change them if you change `nginx.conf` to match |
+| `accel` | `/_files/` and `/_covers/` | Internal nginx locations. Only change them if you change `nginx.conf` to match |
 
 The settings in the browser can be set here too, which stops them being changed there: `default_look`, `timezone`, `sonos.transcode`, `limits.tracks_per_hour`, `limits.downloads_per_hour`, `sessions.lifetime_days`, `sessions.sensitive_recheck_minutes`, `scan.min_top_level_ratio` (such as `0.90`: the share of folders that must still be there), `collection_folders` and `library_share_paths`.
 

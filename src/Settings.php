@@ -41,7 +41,7 @@ final class Settings
     /** @param array<string, mixed> $values already checked */
     public static function save(array $values): void
     {
-        Db::tx(static function () use ($values): void {
+        $write = static function () use ($values): void {
             foreach ($values as $k => $v) {
                 if (!array_key_exists($k, self::DEFAULTS)) {
                     throw new \InvalidArgumentException("not a setting: $k");
@@ -51,7 +51,8 @@ final class Settings
             if (array_key_exists('collection_folders', $values)) {
                 self::put(self::REDERIVE, bin2hex(random_bytes(8)));
             }
-        });
+        };
+        Db::pdo()->inTransaction() ? $write() : Db::tx($write);
         self::$rows = null;
     }
 
@@ -65,6 +66,18 @@ final class Settings
     public static function rederived(string $token): void
     {
         Db::run('DELETE FROM setting WHERE name = ? AND JSON_UNQUOTE(value) = ?', [self::REDERIVE, $token]);
+    }
+
+    /** Media roots that have had their first library: see LibraryAdmin::addFirst(). @return list<string> */
+    public static function seenRoots(): array
+    {
+        return (array) (self::rows()['roots_seen'] ?? []);
+    }
+
+    public static function rootSeen(string $root): void
+    {
+        self::put('roots_seen', [...self::seenRoots(), $root]);
+        self::$rows = null;
     }
 
     private static function put(string $name, mixed $value): void

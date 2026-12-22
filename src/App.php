@@ -352,6 +352,14 @@ final class App
             ? \Laf\Web\HealthPage::setIgnored((int) $p['id'], $p['action'] === 'ignore')
             : Response::notFound());
 
+        // --- Settings → Libraries (admin) -------------------------------------
+        $r->get('/settings/libraries', static fn (): Response => \Laf\Web\LibrariesPage::show());
+        $r->post('/settings/libraries', static fn (): Response => \Laf\Web\LibrariesPage::add());
+        $r->get('/settings/libraries/{id}', static fn (array $p): Response => \Laf\Web\LibrariesPage::edit($p['id']));
+        $r->post('/settings/libraries/{id}', static fn (array $p): Response => \Laf\Web\LibrariesPage::change($p['id']));
+        $r->post('/settings/libraries/{id}/{action}', static fn (array $p): Response => in_array($p['action'], ['hide', 'show'], true)
+            ? \Laf\Web\LibrariesPage::hide($p['id'], $p['action'] === 'hide') : Response::notFound());
+
         // --- Settings → Server (admin) ----------------------------------------
         $r->get('/settings/server', static fn (): Response => \Laf\Web\ServerPage::show());
         $r->get('/settings/server/check', static fn (): Response => \Laf\Web\ServerPage::show(true));
@@ -691,7 +699,7 @@ final class App
     private static function reauthBack(): string
     {
         $b = $_POST['back'] ?? $_GET['back'] ?? '';
-        return in_array($b, ['users', 'security', 'server'], true) ? $b : 'devices';
+        return in_array($b, ['users', 'security', 'server', 'libraries'], true) ? $b : 'devices';
     }
 
     private static function devices(?string $newPassword, ?string $error = null): Response

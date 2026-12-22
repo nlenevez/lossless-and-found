@@ -11,7 +11,7 @@ use Laf\Http\Response;
  * Audio delivery, shared by the Subsonic API (/rest/stream, /rest/download) and
  * the web UI (/stream/<id>).
  *
- * - Originals: X-Accel-Redirect to /_media/<music folder>/<path>; nginx sends the
+ * - Originals: X-Accel-Redirect to an internal nginx location (LibraryAdmin::accelUri); nginx sends the
  *   bytes and handles Range. PHP never reads the file.
  * - Transcodes: ffmpeg through proc_open with an argument array (no shell),
  *   streamed to the client after the response headers are sent.
@@ -134,8 +134,7 @@ final class Stream
 
         if ($plan['mode'] === 'original') {
             Usage::charge($user, (int) $track['id'], (int) $track['size'], $plan['kind']);
-            $uri = rtrim((string) Config::get('accel.media_prefix', '/_media/'), '/') . '/' . rawurlencode((string) $track['mf_name']) . '/'
-                . implode('/', array_map('rawurlencode', explode('/', $file['rel'])));
+            $uri = \Laf\LibraryAdmin::accelUri((string) $track['mf_path'], (string) $track['mf_name'], $file['rel']);
             $extra = [];
             if ($plan['kind'] === 'download') {
                 $extra['Content-Disposition'] = "attachment; filename*=UTF-8''" . rawurlencode((string) $track['filename']);
@@ -183,7 +182,7 @@ final class Stream
     /** realpath() confinement to the music folder root. @return array{abs: string, rel: string} */
     private static function resolve(array $track): array
     {
-        $key = 'ts:rp:' . $track['id'] . ':' . $track['size'] . ':' . ($track['mtime'] ?? 0);
+        $key = 'ts:rp:' . $track['id'] . ':' . $track['size'] . ':' . ($track['mtime'] ?? 0) . ':' . crc32((string) $track['mf_path']);
         $apcu = function_exists('apcu_fetch') && apcu_enabled();
         if ($apcu && is_array($hit = apcu_fetch($key))) {
             return $hit;

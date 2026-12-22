@@ -58,8 +58,14 @@ final class Scanner
         @mkdir(dirname($lockFile), 0755, true);
         $lock = fopen($lockFile, 'c');
         if ($lock === false || !flock($lock, LOCK_EX | LOCK_NB)) {
-            ($this->log)('another scan is running; exiting');
+            ($this->log)('another scan is running; this one will follow it');
+            if (!$this->dryRun) {
+                @touch(Config::varDir('scan.request'));
+            }
             return 0;
+        }
+        if (!$this->dryRun) {
+            @unlink(Config::varDir('scan.request'));   // a request from here on needs another scan
         }
 
         $redo = Settings::rederiveToken();
@@ -345,6 +351,12 @@ final class Scanner
         }
     }
 
+    /** @return array<string, true> addresses at / that belong to other main libraries */
+    private static function librarySlugs(): array
+    {
+        return array_fill_keys(array_column(Db::all("SELECT slug FROM music_folder WHERE slug <> '' AND kind = 'main'"), 'slug'), true);
+    }
+
     private function createFolder(string $rel, ?array $parent, int $mtime): array
     {
         $mfId = (int) $this->mf['id'];
@@ -357,6 +369,7 @@ final class Scanner
         } else {
             $taken = array_flip(array_column(Db::all('SELECT slug FROM folder WHERE parent_id = ?', [$parent['id']]), 'slug'));
             $topLevel = $parent['path'] === '' && $this->mf['slug'] === '';
+            $taken += $topLevel ? self::librarySlugs() : [];
             $slug = Slug::unique(Slug::make($name), $taken, $topLevel);
             $urlPath = ltrim(($parent['url_path'] === '' ? '' : $parent['url_path'] . '/') . $slug, '/');
         }
@@ -457,6 +470,7 @@ final class Scanner
             $taken = array_flip(array_column(Db::all('SELECT slug FROM folder WHERE parent_id <=> ? AND id <> ?', [$n['parent_id'], $gid]), 'slug'));
             $parentRow = $n['parent_id'] !== null ? Db::one('SELECT path, url_path FROM folder WHERE id = ?', [$n['parent_id']]) : null;
             $topLevel = $parentRow !== null && $parentRow['path'] === '' && $this->mf['slug'] === '';
+            $taken += $topLevel ? self::librarySlugs() : [];
             $slug = Slug::unique(Slug::make((string) $n['name']), $taken, $topLevel);
             $url = ltrim((($parentRow['url_path'] ?? '') === '' ? '' : $parentRow['url_path'] . '/') . $slug, '/');
             Db::run('UPDATE folder SET parent_id = ?, path = ?, path_hash = ?, name = ?, sort_name = ?, slug = ?, url_path = ?, url_hash = ?, mtime = ?,
